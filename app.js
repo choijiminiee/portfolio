@@ -470,8 +470,6 @@ if (openingTrack) {
   },progress=>{
     const fullyRevealed = progress === 1;
     panel.classList.toggle('opening-copy-shown',fullyRevealed);
-    const copyOpacity = Math.max(0, Math.min(1, (progress - .24) / .6));
-    panel.style.setProperty('--opening-copy-opacity', copyOpacity);
     detail.classList.toggle('opening-detail-shown', progress >= .64);
   });
 
