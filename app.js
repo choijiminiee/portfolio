@@ -470,7 +470,7 @@ if (openingTrack) {
   },progress=>{
     const fullyRevealed = progress === 1;
     panel.classList.toggle('opening-copy-shown',fullyRevealed);
-    detail.classList.toggle('opening-detail-shown', progress >= .64);
+    detail.classList.toggle('opening-detail-shown', fullyRevealed);
   });
 
   const header = document.querySelector('.portfolio-header');
