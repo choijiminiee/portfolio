@@ -1,0 +1,5 @@
+/* Contact-only layer stack. The preserved later sequence is not active here. */
+.contact-layer {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene[data-water-drop="contact"] .orb-group {z-index:1;transition:none}
+.contact-glass {position:absolute;inset:0;border-radius:50%;clip-path:ellipse(38.5% 39.2% at 46.2% 46.5%);background:linear-gradient(transparent calc(var(--wet-start) - 1%),#adc7f526 calc(var(--wet-start) + 2%),#859fea42 95%);backdrop-filter:blur(.65px);mask-image:linear-gradient(transparent calc(var(--wet-start) - 1%),#000 calc(var(--wet-start) + 2%));pointer-events:none}
+.contact-caption {position:absolute;z-index:4;top:35.5%;left:5%;width:90%;margin:0;text-align:center;color:#898eaf;font:400 3.817cqw/1.5 var(--font-sans);pointer-events:none}

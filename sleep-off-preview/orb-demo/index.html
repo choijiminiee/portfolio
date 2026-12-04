@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleep Off — Orb sequence</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="water.css">
+  <link rel="stylesheet" href="contact.css">
+  <style>
+    :root { background: #000; }
+    .sleep-app { width: 100%; }
+    .scene { width: 100%; height: 100svh; aspect-ratio: auto; }
+    .scene[data-descent="ready"] .orb-group { left: 33.83%; top: 26%; width: 35%; }
+    .brand-two, .status-bar, .home-indicator, .descent-copy { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <main class="sleep-app" aria-label="Sleep Off orb sequence">
+    <div class="scene" data-descent="ready">
+      <div class="status-bar" aria-hidden="true">
+        <span class="clock">9:41</span>
+        <svg class="status-icons" viewBox="0 0 68 14" fill="none">
+          <g fill="#141414"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></g>
+          <path d="M23 3.5Q30-2.5 37 3.5M25.5 6.5Q30 2.5 34.5 6.5M28 9.5Q30 7.5 32 9.5" stroke="#141414" stroke-width="2.2"/><path d="M28.3 10L30 12L31.7 10Z" fill="#141414"/>
+          <rect x="44" y="0.6" width="21" height="11" rx="2.2" stroke="#aaa"/><rect x="45.6" y="2.1" width="17.7" height="8" rx="1" fill="#141414"/><path d="M67 4v4" stroke="#aaa" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span class="brand-two" aria-hidden="true"></span>
+      <div class="orb-group"><img class="orb" src="assets/orb.png" alt=""></div>
+      <div class="night-background" aria-hidden="true"></div>
+      <div class="water-scene" aria-hidden="true">
+        <div class="landing-ring"></div>
+        
+        <svg class="water-waves" viewBox="0 0 786 500" preserveAspectRatio="none">
+          <defs><linearGradient id="water-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aebdff" stop-opacity=".24"/><stop offset="1" stop-color="#1b3475" stop-opacity="0"/></linearGradient><linearGradient id="wave-shade-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="470"><stop stop-color="#9ab5ff" stop-opacity=".26"/><stop offset=".5" stop-color="#7495ec" stop-opacity=".10"/><stop offset="1" stop-color="#6286d8" stop-opacity="0"/></linearGradient></defs>
+          <path class="wave-shade" d="M-100 155 C160 100 330 245 850 100 L850 600 H-100Z"/>
+          <path class="wave-shade" d="M-100 225 C170 260 440 80 850 120 L850 600 H-100Z"/>
+          <path d="M-100 155 C160 100 330 245 850 100"/><path d="M-100 225 C170 260 440 80 850 120"/><path d="M-100 215 C190 275 380 220 850 355"/>
+        </svg>
+        
+      </div>
+      <section class="descent-copy" inert aria-hidden="true">
+        <h2 data-korean-type="heading">이 생각을 잠시<br>내려놓아보세요.</h2>
+        <p class="descent-message" role="status" aria-live="polite"></p>
+        <button class="orb-release" type="button" aria-label="구체를 물 위에 내려놓기"></button>
+      </section>
+      <section class="good-night" inert aria-hidden="true" aria-labelledby="night-heading">
+        <div class="night-line" aria-hidden="true"></div>
+        <h2 id="night-heading" tabindex="-1">Good night.</h2>
+        <p>Calm your flow.<br><span>Relax</span></p>
+      </section>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </main>
+  <script type="module">
+    import {runContactSequence} from './contact-sequence.js';
+    const app = document.querySelector('.sleep-app');
+    const initialScene = app.firstElementChild.cloneNode(true);
+    let playing = false;
+
+    window.addEventListener('message', async event => {
+      if (event.source !== window.parent || event.data !== 'sleepoff:play-orb' || playing) return;
+      playing = true;
+      const scene = initialScene.cloneNode(true);
+      app.replaceChildren(scene);
+      try {
+        await runContactSequence(scene, scene.querySelector('.orb-group'), null,
+          matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } finally {
+        playing = false;
+      }
+    });
+  </script>
+</body>
+</html>

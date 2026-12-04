@@ -1,0 +1,240 @@
+:root { --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif; --font-serif: 'Times New Roman', Times, serif; color-scheme: light; font-family: var(--font-sans); background: #eef0fa; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { min-height: 100svh; display: grid; place-items: center; }
+.sleep-app { width: min(100vw, 46.126761svh); container-type: inline-size; }
+.scene { position: relative; width: 100%; aspect-ratio: 393 / 852; overflow: hidden; isolation: isolate; color: #262c5f; background: #f5f7ff; }
+.scene-background { position: absolute; inset: 0; z-index: -3; background: radial-gradient(ellipse at 28% 100%, #dfccef 0, transparent 47%), linear-gradient(180deg, #fcfcff 0%, #f0f4ff 39%, #eaf0ff 62%, #e6def1 100%); }
+.leaf-shadow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; animation: leaf-breeze 9s ease-in-out infinite; transform-origin: 8% 12%; }
+.status-bar { position: absolute; inset: 2.93% 6.74% auto 9.92%; display: flex; align-items: center; justify-content: space-between; color: #151515; }
+.clock { font-size: 4.071cqw; line-height: 1; font-weight: 600; letter-spacing: -.08cqw; }
+.status-icons { width: 17.3cqw; height: 3.56cqw; }
+.brand { position: absolute; top: 11.09%; left: 36.77%; width: 26.46%; height: 7.1%; color: #080b5a; text-align: center; font-family: 'Times New Roman', serif; font-weight: 400; }
+.brand-sleep, .brand-off { display: block; white-space: nowrap; font-size: 6.62cqw; line-height: 1; letter-spacing: 1.48cqw; text-indent: 1.48cqw; }
+.brand-rule { display: block; width: 100%; height: 2.29cqw; margin-top: .38cqw; }
+.brand-off { font-size: 6.1cqw; letter-spacing: 1.14cqw; text-indent: 1.14cqw; margin-top: -.13cqw; }
+.orb-group { position: absolute; left: 23.54%; top: 24.41%; width: 58.78%; height: auto; pointer-events: none; }
+.frame-copy { position: absolute; top: 55.7%; left: 5%; width: 90%; text-align: center; }
+h1 { margin: 0; font-family: 'Times New Roman', Times, serif; font-size: 8.1425cqw; font-weight: 400; line-height: 1.2; letter-spacing: -.09cqw; white-space: nowrap; }
+.frame-copy p { margin: 6.45cqw 0 0; font-size: 3.817cqw; line-height: 1.5; font-weight: 400; color: #898eaf; white-space: nowrap; letter-spacing: -.06cqw; }
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.next { position: absolute; top: 80.047%; left: 5.089%; width: 89.822%; height: 6.104%; border: 0; border-radius: 20cqw; background: #272e61; color: #fff; font-size: 4.071cqw; }
+.next:active, .next.is-pressed { background: #222856; transform: scale(.994); }
+.skip { position: absolute; top: 89.5%; left: 41.5%; width: 17%; min-height: 6cqw; padding: 0; border: 0; background: transparent; color: #9194aa; font-size: 4.071cqw; line-height: 1.4; text-decoration: underline; text-underline-offset: 1.2cqw; text-decoration-thickness: .2cqw; }
+.skip:active { color: #656b8d; }
+button:focus-visible { outline: 2px solid #737cb2; outline-offset: 4px; }
+.home-indicator { position: absolute; bottom: 1.056%; left: 35.878%; width: 31.298%; height: .587%; border-radius: 9px; background: #272e61; }
+/* Shared layers stay mounted throughout the one-second scene transition. */
+.leaf-layer { position: absolute; inset: 0; z-index: -2; opacity: 1; transition: opacity 1s ease-in-out; pointer-events: none; }
+.leaf-shadow { z-index: auto; }
+.frame-one, .frame-two { position: absolute; inset: 0; }
+.frame-one { opacity: 1; transition: opacity .5s ease-in-out; }
+.frame-two { opacity: 0; transition: opacity .65s ease-in-out .35s; pointer-events: none; }
+.scene-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #fafcfe 0%, #f1f6ff 35%, #eaf1ff 56%, #ebdff2 84%, #e9ddf1 100%); opacity: 0; transition: opacity 1s ease-in-out; }
+.orb-group { transition: left 1s cubic-bezier(.4,0,.2,1), top 1s cubic-bezier(.4,0,.2,1), width 1s cubic-bezier(.4,0,.2,1); }
+.status-bar { transition: inset 1s ease-in-out; }
+.scene[data-frame="2"] .frame-one, .scene[data-frame="2"] .leaf-layer { opacity: 0; pointer-events: none; }
+.scene[data-frame="2"] .frame-two, .scene[data-frame="2"] .scene-background::after { opacity: 1; }
+.scene[data-frame="2"] .frame-two { pointer-events: auto; }
+.scene[data-frame="2"] .orb-group { left: 22.9%; top: 25.1%; width: 58.5%; }
+.scene[data-frame="2"] .status-bar { inset: 3.64% 7.76% auto 8.91%; }
+.brand-two { position: absolute; left: 8.91%; top: 8.92%; font: 400 5.6cqw/1.2 'Times New Roman', serif; }
+.copy-two { position: absolute; top: 61.27%; left: 5%; width: 90%; text-align: center; }
+.copy-two h1 { outline: none; }
+.copy-two p { margin: 11.2cqw 0 0; font-size: 3.817cqw; line-height: 1.5; font-weight: 400; color: #898eaf; white-space: nowrap; letter-spacing: -.06cqw; }
+.begin { top: 84.507%; left: 5.089%; }
+.thoughts { position: absolute; inset: 0; pointer-events: none; }
+.thought { position: absolute; opacity: 0; transition: opacity .5s ease-in-out; }
+.thought span { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border: .255cqw solid #e2e8f9; border-radius: 20cqw; background: #ffffff80; color: #808cba; font-size: 2.8cqw; white-space: nowrap; }
+.tomorrow { left: 7.12%; top: 26.06%; width: 21.37%; height: 3.87%; --float: -3.6cqw; --sway: 1.5cqw; --period: 5s; --phase: -.6s; --reveal: .5s; }
+.said { left: 59.03%; top: 22.18%; width: 31.3%; height: 3.87%; --float: -4.6cqw; --sway: -1.8cqw; --period: 6.5s; --phase: -2.3s; --reveal: .65s; }
+.what-if { left: 72.52%; top: 46.01%; width: 20.61%; height: 3.87%; --float: -3.2cqw; --sway: -1.3cqw; --period: 4.5s; --phase: -1.4s; --reveal: .8s; }
+.unfinished { left: 7.38%; top: 53.52%; width: 29.01%; height: 3.87%; --float: -4cqw; --sway: 1.8cqw; --period: 6s; --phase: -3.7s; --reveal: .95s; }
+.scene[data-frame="2"] .thought { opacity: 1; transition-delay: var(--reveal); }
+.scene[data-frame="2"] .thought span { animation: thought-drift var(--period) ease-in-out var(--phase) infinite; }
+@keyframes thought-drift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(var(--sway), calc(var(--float) * .5)); }
+  50% { transform: translate(0, var(--float)); }
+  75% { transform: translate(calc(var(--sway) * -.65), calc(var(--float) * .5)); }
+}
+/* Uneven stops, rotation and slight stretch suggest branches bending in a breeze.
+   Full horizontal travel is 16px, vertical travel is 7px; origin stays near the branch. */
+@keyframes leaf-breeze {
+  0%, 100% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+  24% { transform: translate(-9px,4px) rotate(-.55deg) scale(1.009,1.004); opacity: .94; }
+  53% { transform: translate(7px,-3px) rotate(.4deg) scale(1.004,1.011); opacity: .985; }
+  76% { transform: translate(-4px,2px) rotate(-.2deg) scale(1.006,1.002); opacity: .96; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf-shadow, .scene[data-frame="2"] .thought span { animation: none; }
+  .frame-one, .frame-two, .leaf-layer, .orb-group, .status-bar, .scene-background::after, .thought { transition-duration: .01s; transition-delay: 0s !important; }
+}
+
+/* Frame 3 additions: preceding frame rules and their timings are unchanged. */
+.third-background { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out; background: radial-gradient(ellipse at 76% 29%, #f0e9fa 0%, transparent 58%), radial-gradient(ellipse at 4% 36%, #e5efff 0%, transparent 62%), linear-gradient(180deg, #fcfcff 0%, #edf1ff 59%, #eadcf1 100%); }
+.frame-three { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .65s ease-in-out 1.35s; }
+.scene[data-frame="3"] .frame-one, .scene[data-frame="3"] .leaf-layer { opacity: 0; pointer-events: none; }
+.scene[data-frame="3"] .scene-background::after,
+.scene[data-frame="3"] .third-background,
+.scene[data-frame="3"] .frame-three { opacity: 1; }
+.scene[data-frame="3"] .frame-three { pointer-events: auto; }
+/* Retain the existing second-frame logo, and fade only its copy and action. */
+.scene[data-frame="3"] .frame-two { opacity: 1; pointer-events: none; }
+.scene[data-frame="3"] .copy-two,
+.scene[data-frame="3"] .begin { opacity: 0; transition: opacity .7s ease-in-out; }
+.scene[data-frame="3"] .status-bar { inset: 3.64% 7.76% auto 8.91%; }
+.scene[data-frame="3"] .orb-group { left: 35.35%; top: 17.64%; width: 31.8%; transition-duration: 2.2s; }
+.scene[data-frame="3"] .thought { opacity: 0; transition: opacity .85s ease-in-out; }
+/* Keep the same animation declarations so the bubbles do not jump as they fade. */
+.scene[data-frame="3"] .thought span { animation: thought-drift var(--period) ease-in-out var(--phase) infinite; }
+.copy-three { position: absolute; top: 36.38%; left: 5.089%; width: 89.822%; text-align: center; }
+.copy-three h1 { font-size: 10.18cqw; line-height: 1.13; letter-spacing: -.09cqw; color: #232d6a; outline: none; }
+.copy-three p { margin: 4.7cqw 0 0; color: #898eaf; font-size: 3.817cqw; line-height: 1.5; letter-spacing: -.06cqw; white-space: nowrap; }
+.thought-form { position: absolute; inset: 0; pointer-events: none; }
+.thought-form > * { pointer-events: auto; }
+#thought-input { position: absolute; left: 5.089%; top: 54.64%; width: 89.822%; height: 16.85%; padding: 3.95cqw 6.87cqw; border: .255cqw solid #e2e8f5; border-radius: 4.07cqw; background: #fff; color: #262c5f; font: 400 3.817cqw/1.4 var(--font-sans); letter-spacing: -.1cqw; resize: none; outline: none; box-shadow: none; appearance: none; -webkit-appearance: none; caret-color: #939eba; }
+#thought-input::placeholder { color: #9ba6c2; opacity: 1; }
+#thought-input:focus { border-color: #cdd5e9; outline: none; box-shadow: none; }
+.leave { top: 77.11%; left: 5.089%; }
+.nothing { position: absolute; top: 88.78%; left: 19%; width: 62%; padding: 0; border: 0; background: transparent; color: #9194aa; font-size: 4.071cqw; line-height: 1.4; text-decoration: underline; text-underline-offset: 1.2cqw; text-decoration-thickness: .2cqw; }
+.nothing:active, .nothing.is-pressed { color: #656b8d; }
+.save-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.save-status.is-error { top: 72.5%; left: 6.1%; width: 89.82%; height: auto; margin: 0; clip-path: none; white-space: normal; text-align: center; color: #626c93; font-size: 3.1cqw; }
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-frame="3"] .orb-group { transition-duration: .01s; }
+  .frame-three, .third-background, .scene[data-frame="3"] .copy-two, .scene[data-frame="3"] .begin, .scene[data-frame="3"] .thought { transition-duration: .01s; transition-delay: 0s; }
+  .scene[data-frame="3"] .thought span { animation: none; }
+}
+
+/* Thought capture only: all pre-existing scene styles remain unchanged. */
+#thought-input { overflow-y: auto; overflow-wrap: anywhere; }
+.scene[data-capture] .copy-three,
+.scene[data-capture] #thought-input,
+.scene[data-capture] .leave,
+.scene[data-capture] .nothing { opacity: 0; transition: opacity .7s ease-in-out; pointer-events: none; }
+.captured-thought { position: absolute; z-index: 2; color: #262c5f; opacity: 0; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; outline: none; transform-origin: center; }
+.captured-thought span { display: block; }
+.captured-thought.is-contained { display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; }
+.thought-measure { position: absolute; visibility: hidden; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-capture] .copy-three, .scene[data-capture] #thought-input,
+  .scene[data-capture] .leave, .scene[data-capture] .nothing { transition-duration: .1s; }
+}
+
+/* Empty-mind route only; preserve all existing capture and scene transitions. */
+.scene[data-route="good-night"] .copy-three,
+.scene[data-route="good-night"] #thought-input,
+.scene[data-route="good-night"] .leave,
+.scene[data-route="good-night"] .nothing { opacity: 0; transition: opacity .8s ease-in-out; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-route="good-night"] .copy-three,
+  .scene[data-route="good-night"] #thought-input,
+  .scene[data-route="good-night"] .leave,
+  .scene[data-route="good-night"] .nothing { transition-duration: .1s; }
+}
+
+/* Manual release scene; preceding screens remain unchanged. */
+.frame-five { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .65s ease-in-out .35s; }
+.scene[data-capture="drag"] .frame-five { opacity: 1; pointer-events: auto; }
+.frame-five h2 { position: absolute; top: 21.65%; left: 10%; width: 80%; margin: 0; text-align: center; font: 500 7.64cqw/1.55 var(--font-sans); color: #232d6a; letter-spacing: -.12cqw; outline: none; }
+.drag-thought { position: absolute; top: 36.2%; left: 30%; width: 40%; min-height: 5.04%; max-height: 12%; padding: 2.9cqw 3.5cqw; border: .255cqw solid #e4e5f8; border-radius: 8cqw; background: #ffffff85; color: #808cba; font: 400 2.67cqw/1.45 var(--font-sans); text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+.drag-guide { position: absolute; left: 49%; top: 43.1%; width: 2%; height: 9.4%; color: #8089b1; animation: guide-down 2.6s ease-in-out infinite; transition: opacity .65s ease-in-out; }
+.drag-caption { position: absolute; top: 83.5%; left: 10%; width: 80%; margin: 0; text-align: center; color: #898eaf; font-size: 3.817cqw; letter-spacing: -.06cqw; }
+.scene[data-capture="drag"] .orb-group { left: 20.7%; top: 52.34%; width: 65.5%; transform-origin: 46.2% 46.5%; transition: left 2.4s cubic-bezier(.4,0,.2,1), top 2.4s cubic-bezier(.4,0,.2,1), width 2.4s cubic-bezier(.4,0,.2,1), transform .22s ease-in-out; }
+.scene[data-drop-near="true"] .orb-group { transform: scale(1.02); }
+.frame-five[data-complete="true"] .drag-guide { opacity: 0; animation: none; }
+.orb-thought { position: absolute; left: 33.45%; top: 59.8%; width: 35%; height: 12.7%; display: flex; justify-content: center; align-items: center; text-align: center; white-space: normal; overflow-wrap: anywhere; overflow: hidden; color: #262c5f; opacity: 0; pointer-events: none; line-height: 1.25; font-size: 2.5cqw; outline: none; }
+@keyframes guide-down { 0%,100% { transform: translateY(-2px); opacity: .55; } 55% { transform: translateY(3px); opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .drag-guide { animation: none; } .frame-five { transition-duration: .1s; transition-delay: 0s; } .scene[data-capture="drag"] .orb-group { transition-duration: .1s; } }
+
+/* One physical object: all scene motion targets this group, never its text. */
+.orb-group { aspect-ratio:462 / 454; container-type:inline-size; }
+.orb-group > .orb { display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.orb-group > .orb-thought { left:46.2%; top:46.5%; width:53.44%; height:42%; transform:translate(-50%,-50%); font-size:3.817cqw; transition:none; }
+/* The scene and gradient stay fixed. Only the shadow image has overscan/motion. */
+.leaf-layer { overflow:hidden; transform:none; animation:none; }
+.leaf-shadow { inset:-14px -18px; width:calc(100% + 36px); height:calc(100% + 28px); }
+html,body { overflow-x:clip; }
+
+
+/* Shared copy rhythm; Korean words stay intact across narrow viewports. */
+.frame-copy p, .copy-two p, .copy-three p, .drag-caption {word-break: keep-all; white-space: normal; text-wrap: pretty}
+.next {transition: transform 140ms cubic-bezier(.23,1,.32,1), background-color 140ms ease}
+
+/* One-shot containment feedback, beneath the thought text. */
+.orb-contained-glow {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  clip-path: ellipse(38.5% 39.2% at 46.2% 46.5%);
+  background: radial-gradient(ellipse at 39% 35%, #fff8 0%, #eceaff55 28%, #cddcff22 52%, transparent 72%);
+}
+
+/* Room for the full 100-character thought without shrinking it to a tiny label. */
+.drag-thought {left:18%;width:64%;max-height:15%;font-size:3.4cqw;line-height:1.55;padding:2.6cqw 4cqw;border-radius:6cqw;word-break:keep-all}
+.orb-group > .orb-thought {width:60%;height:50%;line-height:1.35}
+.scene[data-descent="ready"] .orb-group > .orb {transform-origin:46.2% 46.5%;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.scene[data-descent="ready"][data-orb-held] .orb-group > .orb {transform:scale(1.015)}
+@media(prefers-reduced-motion:reduce){.scene[data-descent="ready"][data-orb-held] .orb-group > .orb {transform:none}}
+.drag-thought {white-space:normal}
+.frame-five[data-long-thought="true"] .drag-guide {top:51.2%;height:2%}
+.drag-guide {pointer-events:none}
+
+
+/* Introduction shares the original scene, shadow, orb and button treatment. */
+.brand-intro {position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility .6s;color:#262c5f}
+.scene[data-frame="intro"] .brand-intro {opacity:1;visibility:visible;pointer-events:auto}
+.scene[data-frame="intro"] .frame-one {opacity:0;visibility:hidden;pointer-events:none}
+.intro-story {position:absolute;top:55.7%;left:6%;width:88%;text-align:center}
+.intro-story h1 {margin:0 0 5cqw;font-family:var(--font-serif);font-size:8.1cqw;font-weight:400;line-height:1.2;letter-spacing:-.1cqw;white-space:normal}
+.intro-story h1.intro-korean {font-family:var(--font-sans);font-size:5.6cqw;font-weight:300;line-height:1.5;letter-spacing:-.12cqw}
+.intro-story .intro-description {margin:0;font-family:var(--font-sans);font-size:3.55cqw;font-weight:300;line-height:1.85;letter-spacing:-.055cqw;color:#898eaf;word-break:keep-all;white-space:pre-line}
+.intro-back {position:absolute;top:89.5%;left:40%;width:20%;min-height:6cqw;padding:0;border:0;background:transparent;color:#9194aa;font-size:3.4cqw}
+@media(prefers-reduced-motion:reduce){.brand-intro {transition:none}}
+
+
+/* Persistent water motion; buttons only advance the introduction. */
+.intro-navy,.intro-blue,.intro-dusk {position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease-in-out;pointer-events:none}
+.intro-navy {background:radial-gradient(ellipse at 50% 48%,#1b305e,#0b1634 65%,#070e23)}
+.intro-blue {background:radial-gradient(ellipse at 50% 45%,#293c68,#172746 58%,#101c37)}
+.intro-dusk {background:radial-gradient(ellipse at 50% 45%,#42486c,#283553 60%,#1b2845)}
+.scene[data-frame="intro"] .intro-navy,
+.scene[data-frame="intro"][data-intro-page="1"] .intro-blue,
+.scene[data-frame="intro"][data-intro-page="2"] .intro-dusk {opacity:1}
+.scene[data-frame="intro"] .leaf-layer {opacity:0}
+/* The pale leaf image belongs to the lavender scene, not the navy intro. */
+.scene[data-frame="intro"][data-intro-page="2"] .leaf-layer {opacity:0}
+.scene[data-frame="intro"] > .orb-group {visibility:hidden}
+.brand-intro .brand,.brand-intro h1,.brand-intro .intro-description,.brand-intro .next,.brand-intro .intro-back {transition:color 1200ms ease-in-out,background-color 1200ms ease-in-out}
+.scene[data-frame="intro"] .brand-intro {color:#e0e6fa}
+.scene[data-frame="intro"] .brand-intro .brand {color:#e0e6fa}
+.scene[data-frame="intro"] .intro-description,
+.scene[data-frame="intro"] .intro-back {color:#d1daef}
+.scene[data-frame="intro"] .brand-intro .next {background:#dbe1f2;color:#263359}
+.scene[data-frame="intro"] .status-bar {filter:brightness(0) invert(1)}
+.scene[data-frame="intro"] .home-indicator {background:#d4ddf5}
+.brand-intro button:disabled {cursor:default}
+@media(prefers-reduced-motion:reduce){.intro-navy,.intro-blue,.intro-dusk,.brand-intro .brand,.brand-intro h1,.brand-intro .intro-description,.brand-intro .next,.brand-intro .intro-back {transition-duration:150ms}}
+
+
+/* The Good night curve language carries through the introduction. */
+.intro-waves {position:absolute;width:115%;left:-7.5%;top:27%;height:24%;overflow:visible;pointer-events:none;opacity:.8}
+.intro-waves path {fill:none;stroke:#9db5ff66;stroke-width:1.5}
+.intro-waves .intro-wave-shade {fill:url(#intro-wave-fill);stroke:none}
+
+/* The scent introduction keeps a quiet, uninterrupted background. */
+.intro-waves {transition:opacity 700ms ease-in-out}
+.scene[data-frame="intro"][data-intro-page="2"] .intro-waves {opacity:0}
+.scene[data-frame="intro"][data-intro-page="2"] .intro-story h1 {font-size:7.2cqw;letter-spacing:-.12cqw}
+@media(prefers-reduced-motion:reduce){.intro-waves {transition-duration:150ms}}
+
+/* A single navy-to-lavender handoff, with no bright texture on the dark field. */
+.scene.intro-leaving .intro-navy,
+.scene.intro-leaving .intro-blue {opacity:0;transition:none}
+.scene.intro-leaving .intro-dusk {transition:opacity 2200ms ease-in-out}
+.scene.intro-leaving .status-bar {transition:inset 1s ease-in-out,filter 1800ms ease-in-out}
+.scene.intro-leaving .home-indicator {transition:background-color 1800ms ease-in-out}
+@media(prefers-reduced-motion:reduce){
+  .scene.intro-leaving .intro-dusk,
+  .scene.intro-leaving .status-bar,
+  .scene.intro-leaving .home-indicator {transition-duration:150ms}
+}
