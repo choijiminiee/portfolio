@@ -78,7 +78,7 @@ function traceOpening(item) {
           </div>
         </div>
       </figure>
-      <p class="daily-swipe-hint" id="trace-card-hint">Click a card to see the next <span aria-hidden="true">→</span></p>
+      <p class="daily-swipe-hint" id="trace-card-hint"><span aria-hidden="true">↑</span>Click</p>
     </div>
   </article>`;
 }
