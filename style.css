@@ -296,8 +296,8 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 
 .trace-figure{grid-area:cards;margin:0;min-width:0;overflow:clip;--trace-card-height:min(54svh,460px,88vw)}
 .trace-figure .daily-track{height:var(--trace-card-height)}
-.daily-slider.trace-figure{container-type:inline-size;--trace-card-height:min(57svh,500px,88vw)}
-.daily-slider .daily-track{height:min(var(--trace-card-height),65cqw)}
+.daily-slider.trace-figure{container-type:inline-size;--trace-card-height:min(61svh,535px,88vw)}
+.daily-slider .daily-track{height:min(var(--trace-card-height),69cqw)}
 .daily-slider .daily-card{left:52%}
 @media(min-width:741px){.trace-opening:not(.sleep-opening) .trace-stage{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}}
 .trace-figure .daily-window{padding-bottom:calc(clamp(26px,5svh,48px) + 32px)}
