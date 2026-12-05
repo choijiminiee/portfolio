@@ -202,7 +202,7 @@ if (project) {
     ];
   const count = cards.length;
   const wrap = n => (n + count) % count;
-  let selected = 0, expanded = false, spacing = 45, drop = 10, raf = 0, previous = 0;
+  let selected = 0, expanded = false, spacing = 45, drop = 10, stackStep = 2, raf = 0, previous = 0;
   let pointer = null, drag = 0, navigationUntil = 0, suppressClickUntil = 0;
   const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0]}));
   function offset(i) {
@@ -237,10 +237,10 @@ if (project) {
       const d = offset(i);
       motion[i].target = expanded
         ? [d * spacing + drag, Math.abs(d) * drop, d * 4]
-        : [d * 2, Math.abs(d) * 1.5, d * .7];
+        : [d * stackStep, Math.abs(d) * stackStep * .6, d * .7];
       card.style.zIndex = String(20 - Math.abs(d));
       card.style.opacity = '1';
-      card.style.filter = `brightness(${d === 0 ? 1 : Math.max(.35, .7 - (Math.abs(d) - 1) * .15)})`;
+      card.style.filter = `brightness(${d === 0 ? 1 : Math.max(.48, .78 - (Math.abs(d) - 1) * .15)})`;
       card.setAttribute('aria-pressed', String(i === selected));
       if (instant || reduced.matches) {
         motion[i].p = [...motion[i].target]; motion[i].v = [0,0,0]; paint(i);
@@ -332,8 +332,9 @@ if (project) {
     const pivot = height * .85;
     const leftRoom = (center - width / 2 - pivot * Math.sin(8 * Math.PI / 180) - 8) / 2;
     const rightRoom = (rect.width - center - width / 2 - pivot * Math.sin(12 * Math.PI / 180) - 8) / 3;
-    spacing = Math.max(0, Math.min(width * .29, leftRoom, rightRoom));
-    drop = height * .033;
+    spacing = Math.max(0, Math.min(width * .145, leftRoom, rightRoom));
+    drop = height * .028;
+    stackStep = width * .012;
     render();
   }).observe(track);
   // Raster card copy is replaced with crisp text on every card, not just captures.
