@@ -379,7 +379,7 @@ if (project) {
     const pivot = height * .85;
     const leftRoom = (center - width / 2 - pivot * Math.sin(8 * Math.PI / 180) - 8) / 2;
     const rightRoom = (rect.width - center - width / 2 - pivot * Math.sin(12 * Math.PI / 180) - 8) / 3;
-    spacing = Math.max(0, Math.min(width * .145, leftRoom, rightRoom));
+    spacing = Math.max(0, Math.min(width * .22, leftRoom, rightRoom));
     drop = height * .028;
     stackStep = width * .012;
     render();
