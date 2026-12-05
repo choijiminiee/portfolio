@@ -225,8 +225,6 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 
 
 
-.daily-swipe-hint { margin:30px 0 0; color:#999; font-family:Arial,sans-serif; font-size:13px; font-weight:500; line-height:1.6; letter-spacing:.025em; text-align:center; pointer-events:none; }
-.daily-swipe-hint span { display:block; margin:0 0 2px; }
 .captured-info { position:absolute; inset:51% 1px 1px; border-radius:0 0 6% 6%; background:#000; padding:0 5.5% 5%; display:grid; grid-template-columns:1fr 1.5fr; align-content:space-between; gap:1.5cqw 3cqw; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
 .captured-heading { grid-column:1/-1; color:#eee; font-size:3cqw; line-height:1.2; }
 .captured-score-row { display:flex; align-items:baseline; gap:1cqw; }
@@ -301,10 +299,8 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .daily-slider.trace-figure{container-type:inline-size;--trace-card-height:min(57svh,500px,88vw)}
 .daily-slider .daily-track{height:min(var(--trace-card-height),65cqw)}
 .daily-slider .daily-card{left:52%}
-.trace-stage>.daily-swipe-hint{padding-left:4%}
 @media(min-width:741px){.trace-opening:not(.sleep-opening) .trace-stage{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}}
 .trace-figure .daily-window{padding-bottom:calc(clamp(26px,5svh,48px) + 32px)}
-.trace-stage>.daily-swipe-hint{grid-area:hint;margin:0;transform:translateY(-12px)}
 @media(max-width:740px){.trace-figure{--trace-card-height:min(49svh,360px,88vw)}}
 
 .about-editorial{background:#fff;color:#000;color-scheme:light;padding:clamp(48px,10svh,120px) var(--pad) clamp(56px,10svh,120px)}

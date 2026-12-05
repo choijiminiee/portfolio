@@ -68,7 +68,7 @@ function traceOpening(item) {
         <section class="trace-notes"><h2>${noteTitle}</h2><p>${noteBody}</p></section>
       </div>
       ${projectLinks(item)}
-      <figure class="trace-figure daily-slider" aria-label="Daily Emotion Cards" aria-describedby="trace-card-hint">
+      <figure class="trace-figure daily-slider" aria-label="Daily Emotion Cards">
         <div class="daily-window">
           <div class="daily-track">
             ${[['Calm','./media/cards/card01.png'],['Excited','./media/cards/card02.png'],['Bright','./media/cards/card03.png'],['Good','./media/cards/card04.png'],['Low','./media/cards/card05.png'],['Quiet','./media/cards/card06.png']].map(([mood,image],index)=>{
@@ -78,7 +78,6 @@ function traceOpening(item) {
           </div>
         </div>
       </figure>
-      <p class="daily-swipe-hint" id="trace-card-hint"><span aria-hidden="true">↑</span>Click</p>
     </div>
   </article>`;
 }
@@ -249,6 +248,33 @@ if (project) {
     if (instant || reduced.matches) { cancelAnimationFrame(raf); raf = 0; previous = 0; }
     else if (!raf) raf = requestAnimationFrame(tick);
   }
+  let autoTimer = 0;
+  let autoplay = false;
+  let previewObserver;
+  function stopAutoplay() {
+    clearTimeout(autoTimer);
+    autoplay = false;
+    previewObserver?.disconnect();
+  }
+  function advancePreview() {
+    step(1);
+    if (selected < count - 1) autoTimer = setTimeout(advancePreview, 1450);
+    else stopAutoplay();
+  }
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    previewObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      previewObserver.disconnect();
+      autoplay = true;
+      autoTimer = setTimeout(() => {
+        expanded = true;
+        render();
+        autoTimer = setTimeout(advancePreview, 1200);
+      }, 350);
+    }, {threshold:.35});
+    previewObserver.observe(viewport);
+    reduced.addEventListener('change', stopAutoplay);
+  }
   function step(direction, from = selected, keyboard = false) {
     if (performance.now() < navigationUntil) return;
     selected = wrap(from + Math.sign(direction));
@@ -256,13 +282,14 @@ if (project) {
     expanded = true; drag = 0; render(keyboard);
   }
   viewport.addEventListener('pointerenter', () => {
-    if (hover.matches) { expanded = true; render(); }
+    if (!autoplay && hover.matches) { expanded = true; render(); }
   });
   viewport.addEventListener('pointerleave', () => {
-    if (!pointer) { expanded = false; drag = 0; render(); }
+    if (!autoplay && !pointer) { expanded = false; drag = 0; render(); }
   });
   viewport.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
+    stopAutoplay();
     pointer = {id:event.pointerId,x:event.clientX,y:event.clientY,index:selected,axis:null};
     expanded = true; render();
   });
@@ -297,7 +324,7 @@ if (project) {
       step(offset(i) < 0 ? -1 : 1);
     });
     card.addEventListener('focus', () => {
-      if (card.matches(':focus-visible')) { expanded = true; render(true); }
+      if (card.matches(':focus-visible')) { stopAutoplay(); expanded = true; render(true); }
     });
   });
   // A trackpad gesture may deliver many wheel events, including momentum.
@@ -310,21 +337,23 @@ if (project) {
     wheelDelta += event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1);
     if (!wheelMoved && Math.abs(wheelDelta) > 35) {
       wheelMoved = true;
+      stopAutoplay();
       step(wheelDelta > 0 ? 1 : -1);
     }
     wheelTimer = setTimeout(() => { wheelDelta = 0; wheelMoved = false; }, 200);
   }, {passive:false});
   viewport.addEventListener('keydown', event => {
     if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+      stopAutoplay();
       event.preventDefault(); step(event.key === 'ArrowRight' ? 1 : -1, selected, true);
-    } else if (event.key === 'Escape') { expanded = false; render(true); }
+    } else if (event.key === 'Escape') { stopAutoplay(); expanded = false; render(true); }
   });
   viewport.addEventListener('focusout', e => {
-    if (!viewport.contains(e.relatedTarget)) { expanded = false; render(); }
+    if (!autoplay && !viewport.contains(e.relatedTarget)) { expanded = false; render(); }
   });
   viewport.addEventListener('dragstart', e => e.preventDefault());
   document.addEventListener('pointerdown', e => {
-    if (!viewport.contains(e.target)) { expanded = false; render(); }
+    if (!autoplay && !viewport.contains(e.target)) { expanded = false; render(); }
   });
   new ResizeObserver(() => {
     const rect = track.getBoundingClientRect();
