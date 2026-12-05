@@ -304,7 +304,7 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .trace-stage>.daily-swipe-hint{padding-right:4%}
 @media(min-width:741px){.trace-opening:not(.sleep-opening) .trace-stage{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}}
 .trace-figure .daily-window{padding-bottom:calc(clamp(26px,5svh,48px) + 32px)}
-.trace-stage>.daily-swipe-hint{grid-area:hint;margin:0}
+.trace-stage>.daily-swipe-hint{grid-area:hint;margin:0;transform:translateY(-12px)}
 @media(max-width:740px){.trace-figure{--trace-card-height:min(49svh,360px,88vw)}}
 
 .about-editorial{background:#fff;color:#000;color-scheme:light;padding:clamp(48px,10svh,120px) var(--pad) clamp(56px,10svh,120px)}
