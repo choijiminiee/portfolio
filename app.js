@@ -277,7 +277,15 @@ if (project) {
   }
   function step(direction, from = selected, keyboard = false) {
     if (performance.now() < navigationUntil) return;
+    const outgoing = autoplay ? cards.findIndex((_, i) => offset(i) === -Math.floor((count - 1) / 2)) : -1;
     selected = wrap(from + Math.sign(direction));
+    if (outgoing >= 0) {
+      // Recycle the far-left card behind the deck instead of sliding it across the front.
+      const d = offset(outgoing);
+      motion[outgoing].p = [d * spacing, Math.abs(d) * drop, d * 4];
+      motion[outgoing].v = [0,0,0];
+      paint(outgoing);
+    }
     navigationUntil = performance.now() + 450;
     expanded = true; drag = 0; render(keyboard);
   }
