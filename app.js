@@ -203,7 +203,7 @@ if (project) {
   const wrap = n => (n + count) % count;
   let selected = 0, expanded = false, spacing = 45, drop = 10, stackStep = 2, raf = 0, previous = 0;
   let pointer = null, drag = 0, navigationUntil = 0, suppressClickUntil = 0;
-  const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0],slideStart:null,slideDistance:0}));
+  const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0],slideStart:null,slideDistance:0,openAt:0}));
   function offset(i) {
     let d = wrap(i - selected);
     if (d > count / 2) d -= count;
@@ -221,6 +221,10 @@ if (project) {
     previous = now;
     let moving = false;
     motion.forEach((m,i) => {
+      if (now < m.openAt) {
+        moving = true;
+        return;
+      }
       m.p.forEach((p,j) => {
         // Critically damped spring (mass 1, stiffness 100, damping 20): no bounce.
         m.v[j] += ((m.target[j] - p) * 100 - m.v[j] * 20) * dt;
@@ -235,7 +239,8 @@ if (project) {
     raf = moving ? requestAnimationFrame(tick) : 0;
     if (!moving) previous = 0;
   }
-  function render(instant = false) {
+  function render(instant = false, stagger = false) {
+    const now = performance.now();
     track.style.setProperty("--deck-spread", `${spacing * 2 + 40}px`);
     cards.forEach((card,i) => {
       const d = offset(i);
@@ -243,7 +248,11 @@ if (project) {
         ? [d * spacing + drag, Math.abs(d) * drop, d * 4]
         : [d * stackStep, Math.abs(d) * stackStep * .6, d * .7];
       card.style.zIndex = String(20 - Math.abs(d));
-      card.style.opacity = '1';
+      const revealDelay = stagger && d !== 0 ? (2 * (Math.abs(d) - 1) + Number(d > 0)) * 65 : 0;
+      motion[i].openAt = now + revealDelay;
+      card.style.transitionDelay = `0ms, ${revealDelay}ms`;
+      card.style.opacity = expanded || d === 0 ? '1' : '0';
+      card.style.pointerEvents = expanded || d === 0 ? '' : 'none';
       card.style.filter = `brightness(${d === 0 ? 1 : Math.max(.48, .78 - (Math.abs(d) - 1) * .15)})`;
       card.setAttribute('aria-pressed', String(i === selected));
       if (instant || reduced.matches) {
@@ -273,8 +282,8 @@ if (project) {
       autoplay = true;
       autoTimer = setTimeout(() => {
         expanded = true;
-        render();
-        autoTimer = setTimeout(advancePreview, 1200);
+        render(false, true);
+        autoTimer = setTimeout(advancePreview, 1350);
       }, 350);
     }, {threshold:.35});
     previewObserver.observe(viewport);

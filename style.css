@@ -214,7 +214,7 @@ header nav{grid-column:2}header>.contact{grid-column:3}
   transform:translate(-50%,-50%);
   transform-origin:50% 85%;
   will-change:transform;
-  transition:filter 220ms ease;
+  transition:filter 220ms ease,opacity 180ms ease-out;
   -webkit-tap-highlight-color:transparent;
 }
 .daily-card:focus-visible { outline:1px solid #b399d5; outline-offset:5px; }
