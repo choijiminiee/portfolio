@@ -203,18 +203,15 @@ if (project) {
   const wrap = n => (n + count) % count;
   let selected = 0, expanded = false, spacing = 45, drop = 10, stackStep = 2, raf = 0, previous = 0;
   let pointer = null, drag = 0, navigationUntil = 0, suppressClickUntil = 0;
-  const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0],slideStart:null,slideDistance:0,openAt:0}));
+  const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0],frontUntil:0,openAt:0}));
   function offset(i) {
     let d = wrap(i - selected);
     if (d > count / 2) d -= count;
     return d;
   }
-  const slideDuration = 680;
-  function paint(i, now = performance.now()) {
-    const {p:[x,y,r], slideStart, slideDistance} = motion[i];
-    const progress = slideStart === null ? 1 : Math.min(1, (now - slideStart) / slideDuration);
-    const sweep = progress < 1 ? Math.sin(progress * Math.PI) * slideDistance : 0;
-    cards[i].style.transform = `translate(-50%, -50%) translate(${x + sweep}px, ${y}px) rotate(${r}deg)`;
+  function paint(i) {
+    const [x,y,r] = motion[i].p;
+    cards[i].style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${r}deg)`;
   }
   function tick(now) {
     const dt = previous ? Math.min(.032, (now - previous) / 1000) : 1/60;
@@ -232,9 +229,12 @@ if (project) {
         if (Math.abs(m.target[j]-m.p[j]) > .025 || Math.abs(m.v[j]) > .025) moving = true;
         else { m.p[j] = m.target[j]; m.v[j] = 0; }
       });
-      if (m.slideStart !== null && now - m.slideStart < slideDuration) moving = true;
-      else m.slideStart = null;
-      paint(i, now);
+      if (m.frontUntil > now) moving = true;
+      else if (m.frontUntil) {
+        m.frontUntil = 0;
+        cards[i].style.zIndex = String(20 - Math.abs(offset(i)));
+      }
+      paint(i);
     });
     raf = moving ? requestAnimationFrame(tick) : 0;
     if (!moving) previous = 0;
@@ -247,7 +247,7 @@ if (project) {
       motion[i].target = expanded
         ? [d * spacing + drag, Math.abs(d) * drop, d * 4]
         : [d * stackStep, Math.abs(d) * stackStep * .6, d * .7];
-      card.style.zIndex = String(20 - Math.abs(d));
+      card.style.zIndex = String(!instant && motion[i].frontUntil > now ? 21 : 20 - Math.abs(d));
       const revealDelay = stagger && d !== 0 ? (2 * (Math.abs(d) - 1) + Number(d > 0)) * 65 : 0;
       motion[i].openAt = now + revealDelay;
       card.style.transitionDelay = `0ms, ${revealDelay}ms`;
@@ -256,7 +256,7 @@ if (project) {
       card.style.filter = `brightness(${d === 0 ? 1 : Math.max(.48, .78 - (Math.abs(d) - 1) * .15)})`;
       card.setAttribute('aria-pressed', String(i === selected));
       if (instant || reduced.matches) {
-        motion[i].p = [...motion[i].target]; motion[i].v = [0,0,0]; motion[i].slideStart = null; paint(i);
+        motion[i].p = [...motion[i].target]; motion[i].v = [0,0,0]; motion[i].frontUntil = 0; paint(i);
       }
     });
     if (instant || reduced.matches) { cancelAnimationFrame(raf); raf = 0; previous = 0; }
@@ -300,10 +300,13 @@ if (project) {
       motion[outgoing].p = [d * spacing, Math.abs(d) * drop, d * 4];
       motion[outgoing].v = [0,0,0];
       paint(outgoing);
+      if (!reduced.matches) cards[outgoing].animate(
+        [{opacity:0},{opacity:1}],
+        {duration:320, delay:140, easing:'ease-out', fill:'backwards'}
+      );
     }
     if (!keyboard && !reduced.matches && expanded && front !== selected) {
-      motion[front].slideStart = performance.now();
-      motion[front].slideDistance = -Math.sign(direction) * spacing * .85;
+      motion[front].frontUntil = performance.now() + 160;
     }
     navigationUntil = performance.now() + 450;
     expanded = true; drag = 0; render(keyboard);
