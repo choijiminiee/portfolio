@@ -107,11 +107,9 @@ if (!project) {
   const nav = header.querySelector('nav');
   const contact = header.querySelector('.contact');
   contact.textContent = 'Contact';
-  const emailHref = contact.getAttribute('href');
   contact.setAttribute('href', '#contact');
   nav.querySelector('a[href*="about"]').setAttribute('href', '#about');
   nav.querySelector('[data-work]').setAttribute('href', '#work');
-  header.dataset.emailHref = emailHref;
   nav.append(contact);
 }
 
@@ -138,7 +136,7 @@ if (project) {
   footer.classList.add('portfolio-footer');
   footer.id = 'contact';
   footer.innerHTML = `
-    <section><h2>Contact</h2><a href="${document.querySelector('.portfolio-header').dataset.emailHref}">Email</a></section>
+    <section><h2>Contact</h2><ul class="portfolio-contact"><li><a href="mailto:emily030503@gmail.com">emily030503@gmail.com</a></li><li><a href="tel:+821046748767">010-4674-8767</a></li></ul></section>
     <section><h2>Selected Work</h2><ul>${featured.map(item => `<li><a href="./?page=${item.id}">${item.title}</a></li>`).join('')}</ul></section>
     <section><h2>Project Sites</h2><ul>${featured.map(item => `<li><a href="${item.links[0][1]}">${item.title} ↗</a></li>`).join('')}</ul></section>
     <section><h2>Info</h2><ul><li><a href="#about">About</a></li><li><a href="#top" data-top>Back to top ↑</a></li><li>© 2026 Jimin Choi</li></ul></section>`;

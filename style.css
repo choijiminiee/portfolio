@@ -333,6 +333,7 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .portfolio-footer section{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:clamp(138px,14vw,230px);min-width:0;padding:clamp(16px,2.2vw,34px);background:#fff;font-size:clamp(14px,1.15vw,18px)}
 .portfolio-footer h2{margin:0;font-size:inherit}
 .portfolio-footer ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.portfolio-contact a{overflow-wrap:anywhere}
 .portfolio-footer a:hover,.portfolio-footer a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.editorial-home .portfolio-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
