@@ -196,11 +196,11 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .opening-detail-word{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
   .opening-stage .opening-intro:not(.opening-copy-shown) .opening-intro-copy{visibility:hidden}
-  .opening-stage .opening-copy-shown .opening-intro-copy{animation:opening-copy-arrive 240ms ease-out both}
+  .opening-stage .opening-copy-shown .opening-statement{animation:opening-copy-arrive 540ms cubic-bezier(.23,1,.32,1) both}
   .opening-detail-ticks .opening-detail-word>span{opacity:0}
-  .opening-detail-shown .opening-detail-word>span{animation:opening-detail-tick 100ms steps(1,end) both;animation-delay:calc(var(--detail-index)*7ms)}
+  .opening-detail-shown .opening-detail-word>span{animation:opening-detail-tick 100ms steps(1,end) both;animation-delay:calc(440ms + var(--detail-index)*7ms)}
 }
-@keyframes opening-copy-arrive{from{transform:translateY(8px)}to{transform:translateY(0)}}
+@keyframes opening-copy-arrive{from{clip-path:inset(0 -8px 100%);transform:translateY(18px)}to{clip-path:inset(0 -8px -12px);transform:translateY(0)}}
 @keyframes opening-detail-tick{from{opacity:0}to{opacity:1}}
 @media(max-height:470px){.opening-intro-copy .opening-detail{margin-top:clamp(18px,5vh,32px);top:8px}}
 
