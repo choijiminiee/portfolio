@@ -203,7 +203,7 @@ if (project) {
   const wrap = n => (n + count) % count;
   let selected = 0, expanded = false, spacing = 45, drop = 10, stackStep = 2, raf = 0, previous = 0;
   let pointer = null, drag = 0, navigationUntil = 0, suppressClickUntil = 0;
-  const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0],frontUntil:0,openAt:0}));
+  const motion = cards.map(() => ({p:[0,0,0],v:[0,0,0],target:[0,0,0],leaving:false,openAt:0}));
   function offset(i) {
     let d = wrap(i - selected);
     if (d > count / 2) d -= count;
@@ -211,7 +211,8 @@ if (project) {
   }
   function paint(i) {
     const [x,y,r] = motion[i].p;
-    cards[i].style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${r}deg)`;
+    const depth = 1 - Math.min(.07, Math.abs(r) * .008);
+    cards[i].style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${r}deg) scale(${depth})`;
   }
   function tick(now) {
     const dt = previous ? Math.min(.032, (now - previous) / 1000) : 1/60;
@@ -223,15 +224,14 @@ if (project) {
         return;
       }
       m.p.forEach((p,j) => {
-        // Critically damped spring (mass 1, stiffness 100, damping 20): no bounce.
-        m.v[j] += ((m.target[j] - p) * 100 - m.v[j] * 20) * dt;
+        // Critically damped spring (mass 1, stiffness 64, damping 16): no bounce.
+        m.v[j] += ((m.target[j] - p) * 64 - m.v[j] * 16) * dt;
         m.p[j] += m.v[j] * dt;
         if (Math.abs(m.target[j]-m.p[j]) > .025 || Math.abs(m.v[j]) > .025) moving = true;
         else { m.p[j] = m.target[j]; m.v[j] = 0; }
       });
-      if (m.frontUntil > now) moving = true;
-      else if (m.frontUntil) {
-        m.frontUntil = 0;
+      if (m.leaving && Math.abs(m.target[0] - m.p[0]) <= Math.max(1, spacing * .28)) {
+        m.leaving = false;
         cards[i].style.zIndex = String(20 - Math.abs(offset(i)));
       }
       paint(i);
@@ -247,7 +247,7 @@ if (project) {
       motion[i].target = expanded
         ? [d * spacing + drag, Math.abs(d) * drop, d * 4]
         : [d * stackStep, Math.abs(d) * stackStep * .6, d * .7];
-      card.style.zIndex = String(!instant && motion[i].frontUntil > now ? 21 : 20 - Math.abs(d));
+      card.style.zIndex = String(!instant && motion[i].leaving ? 21 : 20 - Math.abs(d));
       const revealDelay = stagger && d !== 0 ? (2 * (Math.abs(d) - 1) + Number(d > 0)) * 65 : 0;
       motion[i].openAt = now + revealDelay;
       card.style.transitionDelay = `0ms, ${revealDelay}ms`;
@@ -256,7 +256,7 @@ if (project) {
       card.style.filter = `brightness(${d === 0 ? 1 : Math.max(.48, .78 - (Math.abs(d) - 1) * .15)})`;
       card.setAttribute('aria-pressed', String(i === selected));
       if (instant || reduced.matches) {
-        motion[i].p = [...motion[i].target]; motion[i].v = [0,0,0]; motion[i].frontUntil = 0; paint(i);
+        motion[i].p = [...motion[i].target]; motion[i].v = [0,0,0]; motion[i].leaving = false; paint(i);
       }
     });
     if (instant || reduced.matches) { cancelAnimationFrame(raf); raf = 0; previous = 0; }
@@ -306,9 +306,9 @@ if (project) {
       );
     }
     if (!keyboard && !reduced.matches && expanded && front !== selected) {
-      motion[front].frontUntil = performance.now() + 160;
+      motion[front].leaving = true;
     }
-    navigationUntil = performance.now() + 450;
+    navigationUntil = performance.now() + 560;
     expanded = true; drag = 0; render(keyboard);
   }
   viewport.addEventListener('pointerenter', () => {
