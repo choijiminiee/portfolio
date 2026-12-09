@@ -15,8 +15,9 @@ const cardScene = item => {
   if (item.id === 'sleep-off') {
     return `<div class="scene source-preview sleep-preview" aria-hidden="true">
       <img class="sleep-preview-photo" src="./sleep-off-preview/assets/signature-landscape.jpg" alt="" loading="lazy">
-      ${['upper','middle','outer','lower'].map(area => `<span class="studio-breeze studio-breeze--${area}"><img src="./sleep-off-preview/assets/signature-landscape.jpg" alt="" loading="lazy"></span>`).join('')}
-      <span class="sleep-preview-copy" lang="en"><span>sleep off</span><small>Calm your flow.</small></span>
+      <span class="studio-breeze"><img src="./sleep-off-preview/assets/signature-landscape.jpg" alt="" loading="lazy"></span>
+      <span class="sleep-preview-copy" lang="en"><span class="sleep-preview-wordmark">Sleep O<img class="sleep-preview-ff" src="./sleep-off-preview/assets/sleep-off-pointed-ff.svg" alt=""></span><small>Calm your flow.</small></span>
+      <span class="sleep-preview-discover">Discover Sleep Off <span>↓</span></span>
       <div class="sleep-night-scene">
         <div class="sleep-night-content">
           <div class="sleep-night-orb"><img src="./media/sleep-night-orb.png" alt="" width="462" height="454" loading="lazy"></div>

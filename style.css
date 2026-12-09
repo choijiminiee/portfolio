@@ -389,71 +389,25 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .sleep-opening .trace-notes h2{font-weight:600;margin-bottom:8px}
 .sleep-opening .trace-notes p{line-height:1.65}
 
-@font-face{font-family:"Sleep Preview Bodoni";src:url("./sleep-off-preview/assets/bodoni-moda-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Sleep Off Sharp";src:url("./sleep-off-preview/assets/sleep-off-sharp-italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
 .sleep-preview{container-type:inline-size}
 .sleep-preview-photo,.sleep-preview .studio-breeze img{object-fit:cover;object-position:62% center}
-.sleep-preview .studio-breeze{position:absolute;inset:0}
+.sleep-preview .studio-breeze{position:absolute;inset:0;pointer-events:none;display:none;mask-image:radial-gradient(ellipse 24% 34% at 14% 28%,#000 18%,transparent 100%)}
 .sleep-preview::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#1815268f,#1f193b40 33%,#1c172e65 70%,#181526b2)}
-.sleep-preview-copy{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;color:white;font:400 clamp(30px,9.5cqw,144px)/.98 "Sleep Preview Bodoni",Georgia,serif;letter-spacing:-.045em;pointer-events:none}
-.sleep-preview-copy small{margin-top:.54em;font-size:.28em;letter-spacing:.025em;line-height:1.2}
-.sleep-preview-copy{transition:opacity 360ms ease}
-.card:focus-visible .sleep-preview-copy{opacity:0}
+.sleep-preview-copy{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;color:#fff;pointer-events:none;transition:opacity 360ms ease}
+.sleep-preview-wordmark{font:italic 400 clamp(30px,10.5cqw,168px)/1.08 "Sleep Off Sharp",Georgia,serif;font-synthesis:none;letter-spacing:-.025em;word-spacing:-.045em;white-space:nowrap}
+.sleep-preview .sleep-preview-ff{position:static;display:inline;width:1.032em;height:1.02em;margin-inline:-.22em -.132em;vertical-align:-.26em}
+.sleep-preview-copy small{margin-top:.35rem;font:400 clamp(15px,3.3cqw,48px)/1.2 "Snell Roundhand","Apple Chancery",cursive}
+.sleep-preview-discover{position:absolute;z-index:2;bottom:5%;left:50%;transform:translateX(-50%);display:flex;gap:1em;align-items:center;padding:.5em 0;border-bottom:1px solid #fff9;color:#fff;font-size:clamp(10px,1.3cqw,18px);white-space:nowrap;pointer-events:none;transition:opacity 360ms ease}
+.card:focus-visible :is(.sleep-preview-copy,.sleep-preview-discover){opacity:0}
 @media(hover:hover) and (pointer:fine){
-  .card:hover .sleep-preview-copy{opacity:0}
+  .card:hover :is(.sleep-preview-copy,.sleep-preview-discover){opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .sleep-preview-copy{transition:none}
+  .sleep-preview-copy,.sleep-preview-discover{transition:none}
 }
-.sleep-preview .studio-breeze {
-  pointer-events: none;
-  display: none;
+@media(prefers-reduced-motion:no-preference){
+  .sleep-preview .studio-breeze{display:block}
+  .sleep-preview.is-breezing .studio-breeze img{transform-origin:left center;animation:studio-photo-breeze 12s ease-in-out infinite alternate}
 }
-.studio-breeze--upper {
-  mask-image: radial-gradient(ellipse 15% 20% at 9% 12%, #000 23%, transparent 100%);
-}
-.studio-breeze--middle {
-  mask-image: radial-gradient(ellipse 13% 18% at 7% 39%, #000 25%, transparent 100%);
-}
-.studio-breeze--outer {
-  mask-image: radial-gradient(ellipse 14% 17% at 25% 26%, #000 20%, transparent 100%);
-}
-.studio-breeze--lower {
-  mask-image: radial-gradient(ellipse 16% 19% at 14% 67%, #000 23%, transparent 100%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sleep-preview .studio-breeze { display: block; }
-  .sleep-preview.is-breezing .studio-breeze img {
-    transform-origin: left center;
-    animation: studio-photo-breeze 3.6s ease-in-out infinite alternate;
-  }
-  .sleep-preview.is-breezing .studio-breeze--middle img {
-    --breeze-x: -1%;
-    --breeze-y: -2%;
-    --breeze-angle: -2.4deg;
-    animation-duration: 2.9s;
-    animation-delay: -1.1s;
-  }
-  .sleep-preview.is-breezing .studio-breeze--outer img {
-    --breeze-x: 1.6%;
-    --breeze-y: -.7%;
-    --breeze-angle: 1.3deg;
-    animation-duration: 4.3s;
-    animation-delay: -2.6s;
-  }
-  .sleep-preview.is-breezing .studio-breeze--lower img {
-    --breeze-x: -1.8%;
-    --breeze-y: -1%;
-    --breeze-angle: -1.8deg;
-    animation-duration: 4.9s;
-    animation-delay: -.7s;
-    animation-direction: alternate-reverse;
-  }
-
-}
-@keyframes studio-photo-breeze {
-  from { transform: none; }
-  to {
-    transform: translate(var(--breeze-x, -2.4%), var(--breeze-y, 1.2%))
-      rotate(var(--breeze-angle, 2.2deg)) scale(1.065);
-  }
-}
+@keyframes studio-photo-breeze{to{transform:translate(-.5%,.35%) rotate(.35deg) scale(1.013)}}
