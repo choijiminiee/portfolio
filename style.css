@@ -383,9 +383,10 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .sleep-case-preview{width:min(100%, clamp(132px, 29.5svh, 212px));justify-self:center}
 .sleep-phone-caption{display:flex;justify-content:center;margin-top:16px}
 @media(min-width:741px){.sleep-case-preview{translate:clamp(20px,3vw,52px) -20px}}
-.sleep-phone{translate:0 -12px;min-width:0;padding:clamp(5px, .65vw, 9px);border:1px solid #8b9dc875;border-radius:18% / 8.5%;background:#101527}
-.sleep-phone-motion{display:block;width:100%;height:auto;border-radius:16% / 7.5%}
-.sleep-phone-motion{aspect-ratio:393 / 852;border:0;background:#101527}
+.sleep-phone{position:relative;translate:0 -12px;min-width:0;padding:clamp(2px,.28vw,4px);border:1px solid #4c4c50;border-radius:15% / 7.1%;background:#09090b;box-shadow:inset 0 1px 1px #ffffff38}
+.sleep-phone::before{content:"";position:absolute;z-index:1;top:1.75%;left:50%;translate:-50% 0;width:25%;aspect-ratio:3.7;border-radius:999px;background:radial-gradient(circle at 83% 50%,#35404e 0 4%,#16181d 6% 9%,transparent 11%),#08090b;box-shadow:0 0 0 1px #25252a;pointer-events:none}
+.sleep-phone-motion{display:block;width:100%;height:auto;border-radius:14% / 6.5%}
+.sleep-phone-motion{aspect-ratio:393 / 852;border:0;background:#09090b}
 @media(max-width:740px){.sleep-opening .trace-stage{grid-template-areas:"copy" "cards" "links"}}
 
 .sleep-opening #sleep-off-title{font-family:Arial,sans-serif;font-size:clamp(48px,6.7vw,108px);font-weight:500;letter-spacing:-.045em;line-height:1}
