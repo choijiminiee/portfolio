@@ -21,7 +21,8 @@
     :root:not(.phone-view) .status-bar,
     :root:not(.phone-view) .home-indicator,
     :root:not(.phone-view) .descent-copy { visibility: hidden; }
-    .phone-view .scene { height: auto; aspect-ratio: 393 / 852; }
+    :root.phone-view { background: #101527; overflow: hidden; }
+    .phone-view .scene { height: 100svh; aspect-ratio: 393 / 852; }
     .phone-view .scene[data-descent="ready"] .orb-group { left: 22.9%; top: 39.9%; width: 58.5%; }
     .phone-view .orb-release { cursor: pointer; }
     .phone-view .scene[data-descent="ready"] { background: linear-gradient(155deg, #f6f6fd, #e5ecfc 45%, #e8dcef); }
