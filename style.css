@@ -409,6 +409,11 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 }
 @media(prefers-reduced-motion:no-preference){
   .sleep-preview .studio-breeze{display:block}
+  .sleep-preview .sleep-preview-copy>*{animation:sleep-preview-copy-in 850ms ease-out 240ms both;animation-play-state:paused}
+  .sleep-preview.is-breezing .sleep-preview-copy>*{animation-play-state:running}
+  .sleep-preview.is-breezing .sleep-preview-wordmark{animation:sleep-preview-copy-in 850ms ease-out 240ms both}
+  .sleep-preview.is-breezing .sleep-preview-copy small{animation:sleep-preview-copy-in 760ms ease-out 480ms both}
   .sleep-preview.is-breezing .studio-breeze img{transform-origin:left center;animation:studio-photo-breeze 4.2s ease-in-out infinite alternate}
 }
+@keyframes sleep-preview-copy-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes studio-photo-breeze{to{transform:translate(-2.5%,1.3%) rotate(2deg) scale(1.055)}}
