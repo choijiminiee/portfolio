@@ -95,10 +95,10 @@ function sleepOpening(item) {
       ${projectLinks(item)}
       <figure class="trace-figure sleep-case-preview">
         <div class="sleep-phone">
-          <img src="./sleep-off-preview/revised/outputs/sleep-off-night-preview/app-screen-some-thoughts.png" width="726" height="1558" alt="Sleep Off app welcome screen">
+          <iframe class="sleep-phone-motion" src="./sleep-off-preview/orb-demo/index.html?view=phone&amp;autoplay=1" title="Sleep Off orb ritual" loading="lazy"></iframe>
         </div>
         <div class="sleep-phone">
-          <iframe class="sleep-phone-motion" src="./sleep-off-preview/orb-demo/index.html?view=phone" title="Sleep Off orb ritual" loading="lazy"></iframe>
+          <img src="./sleep-off-preview/revised/outputs/sleep-off-night-preview/app-screen-whats-on-your-mind.png" width="726" height="1562" alt="Sleep Off app screen for writing down a thought">
         </div>
       </figure>
     </div>

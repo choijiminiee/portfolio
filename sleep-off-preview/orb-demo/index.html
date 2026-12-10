@@ -79,16 +79,20 @@
       copy.querySelector('.descent-message').textContent = '가볍게 터치해 구슬을\n이곳에 놓아보세요.';
     }
     const readyScene = initialScene.cloneNode(true);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const autoplay = phoneView && new URLSearchParams(location.search).get('autoplay') === '1';
     let playing = false;
+    let hasPlayed = false;
 
     async function playOrb() {
       if (playing) return;
       playing = true;
+      hasPlayed = true;
       const scene = readyScene.cloneNode(true);
       app.replaceChildren(scene);
       try {
         await runContactSequence(scene, scene.querySelector('.orb-group'), null,
-          matchMedia('(prefers-reduced-motion: reduce)').matches);
+          reduceMotion.matches);
       } finally {
         playing = false;
         if (phoneView) {
@@ -102,11 +106,28 @@
       }
     }
 
+    if (autoplay) {
+      let startTimer;
+      const observer = new IntersectionObserver(([entry]) => {
+        clearTimeout(startTimer);
+        if (hasPlayed) {
+          observer.disconnect();
+          return;
+        }
+        if (entry.intersectionRatio >= .55 && !reduceMotion.matches) {
+          startTimer = setTimeout(() => {
+            observer.disconnect();
+            if (!hasPlayed && !reduceMotion.matches) playOrb();
+          }, 900);
+        }
+      }, {threshold: .55});
+      observer.observe(app);
+    }
+
     app.addEventListener('click', event => {
       if (phoneView && event.target.closest('.orb-release')) playOrb();
       if (event.target.closest('.replay-orb')) {
-        app.replaceChildren(readyScene.cloneNode(true));
-        app.querySelector('.orb-release').focus();
+        playOrb();
       }
     });
     window.addEventListener('message', event => {
