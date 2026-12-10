@@ -98,7 +98,7 @@ function sleepOpening(item) {
           <img src="./sleep-off-preview/revised/outputs/sleep-off-night-preview/app-screen-some-thoughts.png" width="726" height="1558" alt="Sleep Off app welcome screen">
         </div>
         <div class="sleep-phone">
-          <img src="./sleep-off-preview/revised/outputs/sleep-off-night-preview/app-screen-whats-on-your-mind.png" width="726" height="1562" alt="Sleep Off app screen for writing down a thought">
+          <iframe class="sleep-phone-motion" src="./sleep-off-preview/orb-demo/index.html?view=phone" title="Sleep Off orb ritual" loading="lazy"></iframe>
         </div>
       </figure>
     </div>
