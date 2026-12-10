@@ -505,28 +505,29 @@ const openingTrack = document.querySelector('.opening-track');
 if (openingTrack) {
   const stage = openingTrack.querySelector('.opening-stage');
   const panel = stage.querySelector('.opening-intro');
-  const detail = panel.querySelector('.opening-detail');
-  const detailText = detail.textContent;
-  const readable = document.createElement('span');
-  readable.className = 'opening-detail-readable';
-  readable.textContent = detailText;
-  const letters = document.createElement('span');
-  letters.setAttribute('aria-hidden','true');
   let letterIndex = 0;
-  for (const [index,word] of detailText.split(' ').entries()) {
-    if (index) letters.append(' ');
-    const group = document.createElement('span');
-    group.className = 'opening-detail-word';
-    for (const character of word) {
-      const letter = document.createElement('span');
-      letter.style.setProperty('--detail-index',letterIndex++);
-      letter.textContent = character;
-      group.append(letter);
+  for (const line of panel.querySelectorAll('.opening-statement, .opening-detail')) {
+    const lineText = line.textContent;
+    const readable = document.createElement('span');
+    readable.className = 'opening-copy-readable';
+    readable.textContent = lineText;
+    const letters = document.createElement('span');
+    letters.setAttribute('aria-hidden', 'true');
+    for (const [index, word] of lineText.split(' ').entries()) {
+      if (index) letters.append(' ');
+      const group = document.createElement('span');
+      group.className = 'opening-copy-word';
+      for (const character of word) {
+        const letter = document.createElement('span');
+        letter.style.setProperty('--letter-index', letterIndex++);
+        letter.textContent = character;
+        group.append(letter);
+      }
+      letters.append(group);
     }
-    letters.append(group);
+    line.replaceChildren(readable, letters);
+    letterIndex += 14;
   }
-  detail.replaceChildren(readable,letters);
-  detail.classList.add('opening-detail-ticks');
   bindEditorialMask(stage,panel,'opening-step-mask',()=>{
     const {top,height} = openingTrack.getBoundingClientRect();
     const introHold = Math.min(420, stage.offsetHeight * .45);
@@ -534,7 +535,6 @@ if (openingTrack) {
   },progress=>{
     const fullyRevealed = progress === 1;
     panel.classList.toggle('opening-copy-shown',fullyRevealed);
-    detail.classList.toggle('opening-detail-shown', fullyRevealed);
   });
 
   const header = document.querySelector('.portfolio-header');
