@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head><base href="../../../work/cover-fit/app/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f5ff">
+  <meta name="description" content="Sleep Off — A quieter way to end the day.">
+  <title>Sleep Off</title>
+  <link rel="preload" as="image" href="assets/wave-pastel.png">
+  <link rel="preload" as="image" href="assets/wave-blue.png">
+  <link rel="icon" href="assets/orb.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="water.css">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="sound.css">
+  <style>
+    html, body, .sleep-app, .scene {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+    body { display: block; overflow: hidden; }
+    .scene * { transition: none !important; }
+  </style>
+</head>
+<body>
+  <main class="sleep-app" aria-label="Sleep Off">
+    <div class="scene" data-frame="2" data-intro-page="0">
+      <div class="scene-background" aria-hidden="true"><div class="intro-navy"></div><div class="intro-blue"></div><div class="intro-dusk"></div></div>
+      <div class="third-background" aria-hidden="true"></div>
+      <div class="leaf-layer" aria-hidden="true"><img class="leaf-shadow" src="assets/leaf-shadow.png" alt="" aria-hidden="true" draggable="false"></div>
+      <div class="status-bar" aria-hidden="true">
+        <span class="clock">9:41</span>
+        <svg class="status-icons" viewBox="0 0 68 14" fill="none">
+          <g fill="#141414"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></g>
+          <path d="M23 3.5Q30-2.5 37 3.5M25.5 6.5Q30 2.5 34.5 6.5M28 9.5Q30 7.5 32 9.5" stroke="#141414" stroke-width="2.2"/><path d="M28.3 10L30 12L31.7 10Z" fill="#141414"/>
+          <rect x="44" y="0.6" width="21" height="11" rx="2.2" stroke="#aaa"/><rect x="45.6" y="2.1" width="17.7" height="8" rx="1" fill="#141414"/><path d="M67 4v4" stroke="#aaa" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <section class="brand-intro" aria-labelledby="intro-heading">
+        <svg class="intro-waves" viewBox="0 0 786 500" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="intro-wave-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="470"><stop stop-color="#9ab5ff" stop-opacity=".26"/><stop offset=".5" stop-color="#7495ec" stop-opacity=".10"/><stop offset="1" stop-color="#6286d8" stop-opacity="0"/></linearGradient></defs>
+          <g class="intro-wave-back"><path class="intro-wave-shade" d="M-100 155 C160 100 330 245 850 100 L850 600 H-100Z"/><path d="M-100 155 C160 100 330 245 850 100"/></g>
+          <g class="intro-wave-front"><path class="intro-wave-shade" d="M-100 225 C170 260 440 80 850 120 L850 600 H-100Z"/><path d="M-100 225 C170 260 440 80 850 120"/><path d="M-100 215 C190 275 380 220 850 355"/></g>
+        </svg>
+      <header class="brand" aria-label="Sleep Off">
+        <span class="brand-sleep">sleep</span>
+        <svg class="brand-rule" viewBox="0 0 104 9" aria-hidden="true"><path d="M0 4C21-2 31 8 49 5C29 11 23 1 0 4ZM55 5C73 8 83-2 104 4C81 1 75 11 55 5Z" fill="currentColor"/><circle cx="52" cy="5" r="2.3" fill="currentColor"/></svg>
+        <span class="brand-off">off</span>
+      </header>
+        <div class="intro-story">
+          <h1 lang="en" id="intro-heading" tabindex="-1">Calm your flow.</h1>
+          <p class="intro-description" data-korean-type="body">Sleep Off는 하루를 편안히 마무리하도록 돕는<br>수면 웰니스 브랜드입니다.</p>
+        </div>
+        <button class="intro-back" type="button" data-action="intro-back" hidden>Back</button>
+        <button class="next" type="button" data-action="intro-next">Next</button>
+      </section>
+      <div class="frame-one" inert aria-hidden="true">
+      <header class="brand" aria-label="Sleep Off">
+        <span class="brand-sleep">sleep</span>
+        <svg class="brand-rule" viewBox="0 0 104 9" aria-hidden="true"><path d="M0 4C21-2 31 8 49 5C29 11 23 1 0 4ZM55 5C73 8 83-2 104 4C81 1 75 11 55 5Z" fill="currentColor"/><circle cx="52" cy="5" r="2.3" fill="currentColor"/></svg>
+        <span class="brand-off">off</span>
+      </header>
+      <section class="frame-copy" aria-labelledby="frame-heading">
+        <h1 lang="en" id="frame-heading" tabindex="-1">A quieter way<br>to end the day.</h1>
+        <p data-korean-type="body">하루의 끝이 조금 더<br>천천히 가라앉도록.</p>
+      </section>
+      <nav class="frame-actions" aria-label="온보딩">
+        <button class="next" type="button" data-action="next">Next</button>
+        <button class="skip" type="button" data-action="skip">Skip</button>
+      </nav>
+      </div>
+      <div class="frame-two" inert aria-hidden="true">
+        <header class="brand-two">Sleep Off</header>
+        <section class="copy-two" aria-labelledby="frame-two-heading">
+          <h1 lang="en" id="frame-two-heading" tabindex="-1">Some thoughts<br>follow us to bed.</h1>
+          <p data-korean-type="body">잠들기 전까지 남아있는 시간을<br>오늘 밤은 잠시 여기에 두세요.</p>
+        </section>
+        <button class="next begin" type="button" data-action="begin">Begin tonight</button>
+      </div>
+      <section class="frame-three" inert aria-hidden="true" aria-labelledby="frame-three-heading">
+        <div class="copy-three">
+          <h1 lang="en" id="frame-three-heading" tabindex="-1">What’s still<br>on your mind?</h1>
+          <p id="thought-description" data-korean-type="body">아직 마음에 남아 있는게 있나요?</p>
+        </div>
+        <form class="thought-form" novalidate>
+          <textarea id="thought-input" name="thought" maxlength="100" aria-label="마음에 남아 있는 생각" aria-describedby="thought-description save-status" placeholder="오늘 계속 신경 쓰이는 일을 적어보세요." spellcheck="false"></textarea>
+          <button class="next leave" type="submit">Leave it here</button>
+          <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+        </form>
+        <button class="nothing" type="button" data-action="nothing">Nothing on my mind</button>
+      </section>
+      <div class="orb-group"><img class="orb" src="assets/orb.png" alt="은은하게 빛나는 유리 구체" draggable="false"></div>
+      <div class="thoughts" aria-hidden="true" inert>
+        <div class="thought tomorrow"><span>tomorrow</span></div>
+        <div class="thought said"><span>something I said</span></div>
+        <div class="thought what-if"><span>what if ...</span></div>
+        <div class="thought unfinished"><span>unfinished work</span></div>
+      </div>
+      <section class="frame-five" inert aria-hidden="true" aria-labelledby="drag-heading">
+        <h2 id="drag-heading" tabindex="-1" data-korean-type="heading">이 생각을 잠시<br>내려놓아보세요.</h2>
+        <button class="drag-thought" type="button" aria-label="고민 말풍선" aria-describedby="drag-help"></button>
+        <span id="drag-help" class="save-status">말풍선을 아래 구체 안으로 드래그한 뒤 놓으세요. 키보드는 방향키로 이동하고 Enter로 놓을 수 있습니다.</span>
+        <svg class="drag-guide" viewBox="0 0 16 160" aria-hidden="true"><path d="M8 2V151" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/><path d="m1 149 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <p class="drag-caption" data-korean-type="body">오늘 밤은 여기에 두어도 괜찮아요.</p>
+        <p class="save-status drag-status" role="status"></p>
+      </section>
+      <div class="night-background" aria-hidden="true"></div>
+      <div class="water-scene" aria-hidden="true">
+        <div class="landing-ring"></div>
+
+        <svg class="water-waves" viewBox="0 0 786 500" preserveAspectRatio="none">
+          <defs><linearGradient id="water-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aebdff" stop-opacity=".24"/><stop offset="1" stop-color="#1b3475" stop-opacity="0"/></linearGradient><linearGradient id="wave-shade-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="470"><stop stop-color="#9ab5ff" stop-opacity=".26"/><stop offset=".5" stop-color="#7495ec" stop-opacity=".10"/><stop offset="1" stop-color="#6286d8" stop-opacity="0"/></linearGradient></defs>
+          <path class="wave-shade" d="M-100 155 C160 100 330 245 850 100 L850 600 H-100Z"/>
+          <path class="wave-shade" d="M-100 225 C170 260 440 80 850 120 L850 600 H-100Z"/>
+          <path d="M-100 155 C160 100 330 245 850 100"/><path d="M-100 225 C170 260 440 80 850 120"/><path d="M-100 215 C190 275 380 220 850 355"/>
+        </svg>
+
+      </div>
+      <section class="descent-copy" inert aria-hidden="true">
+        <h2 data-korean-type="heading">이 생각을 잠시<br>내려놓아보세요.</h2>
+        <p class="descent-message" role="status" aria-live="polite"></p>
+        <button class="orb-release" type="button" aria-label="구체를 물 위에 내려놓기"></button>
+      </section>
+      <section class="good-night" inert aria-hidden="true" aria-labelledby="night-heading">
+        <div class="night-line" aria-hidden="true"></div>
+        <h2 lang="en" id="night-heading" tabindex="-1">Good night.</h2>
+        <p>Calm your flow.<br><span>Relax</span></p>
+      </section>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </main>
+
+</body>
+</html>

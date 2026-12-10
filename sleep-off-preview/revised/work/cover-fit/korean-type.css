@@ -1,0 +1,33 @@
+@font-face {
+  font-family: 'Sleep Off Korean';
+  src: url('assets/Pretendard-Light.otf') format('opentype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sleep Off Korean';
+  src: url('assets/Pretendard-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+html body [data-korean-type][data-korean-type] {
+  font-family: 'Sleep Off Korean', sans-serif;
+  word-break: keep-all;
+}
+html body [data-korean-type][data-korean-type="heading"] {
+  font-size: clamp(1.3rem, 1.95vw, 1.65rem);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: .005em;
+}
+html body [data-korean-type][data-korean-type="body"] {
+  font-size: .8125rem;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: normal;
+}
+
+html body :is(.set-heading, .ritual-copy, .product-copy) [data-korean-type="body"] {
+  color: #716b82;
+}

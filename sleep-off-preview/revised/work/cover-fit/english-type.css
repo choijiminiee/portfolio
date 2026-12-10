@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'Sleep Off Sharp';
+  src: url('assets/sleep-off-sharp-italic.ttf?v=2') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body :is(h1, h2, h3)[lang="en"],
+body :is(h1, h2, h3)[lang="en"] em {
+  font-family: 'Sleep Off Sharp', 'Bodoni Moda', Bodoni, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  font-kerning: normal;
+}

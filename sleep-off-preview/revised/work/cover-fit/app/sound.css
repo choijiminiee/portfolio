@@ -1,0 +1,7 @@
+.sound-toggle {position:absolute;right:7.5%;top:9.4%;z-index:20;padding:8px 0;border:0;background:transparent;color:#898eaf;font:400 2.7cqw/1.4 Arial,sans-serif;letter-spacing:.02em;cursor:pointer;opacity:.8}
+.sound-toggle:focus-visible {outline:1px solid currentColor;outline-offset:4px;border-radius:2px}
+.scene[data-descent="night"] .sound-toggle {color:#a9aabd}
+.sound-toggle {transition:opacity 1.2s ease-in-out;font-family:var(--font-sans)}
+.sound-toggle.is-resting {opacity:.18}
+.sound-toggle:focus-visible {opacity:1}
+@media(prefers-reduced-motion:reduce){.sound-toggle {transition-duration:.15s}}

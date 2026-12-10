@@ -1,0 +1,59 @@
+/* Water sequence only. No keyframe animations: playback uses one JS clock. */
+.night-background {position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;background:linear-gradient(#07132e 0%,#102653 36%,#1a3572 49%,#07132f 72%,#010413);transition:opacity 1s}
+.water-scene {position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.landing-ring {position:absolute;top:66.2%;left:15.8%;width:68.5%;height:7%;border:.25cqw solid #ffffffce;border-radius:50%;background:radial-gradient(ellipse,#8d9cd04d,transparent 65%);box-shadow:inset 0 0 2cqw #ffffff35}
+.landing-ring::after {content:'';position:absolute;inset:20% 10%;border:.25cqw solid #b6bdf044;border-radius:50%}
+.descent-copy,.good-night {position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 1s}
+.descent-copy h2 {position:absolute;top:21.65%;left:10%;width:80%;margin:0;text-align:center;font:500 7.64cqw/1.55 var(--font-sans);color:#232d6a;letter-spacing:-.12cqw}
+.descent-message {position:absolute;top:79.3%;left:10%;width:80%;margin:0;text-align:center;white-space:pre-line;font-size:3.817cqw;line-height:1.5;color:#898eaf}
+.orb-release {position:absolute;top:41.5%;left:26%;width:48%;height:21%;border:0;border-radius:50%;background:transparent;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.scene[data-descent] .frame-five {opacity:0;pointer-events:none;transition:opacity 1.2s}
+.scene[data-descent] .water-scene,.scene[data-descent] .descent-copy {opacity:1}
+.scene[data-descent] .orb-group {transition:left 2s ease-in-out,top 2.4s ease-in-out,width 2s ease-in-out}
+.scene[data-descent="ready"] .orb-group {left:22.9%;top:39.9%;width:58.5%}
+.scene[data-descent="ready"] .orb-release {pointer-events:auto}
+.scene[data-descent="night"] .orb-group,.scene[data-descent="night"] .descent-copy,.scene[data-descent="night"] .landing-ring {opacity:0}
+.scene[data-descent="night"] .night-background,.scene[data-descent="night"] .good-night {opacity:1}
+.scene[data-descent="night"] .brand-two,.scene[data-descent="night"] .clock {color:#f5f5ff}
+.scene[data-descent="night"] .status-icons {filter:invert(1)}
+.scene[data-descent="night"] .home-indicator {background:#d3d7ff}
+.good-night .night-line {position:absolute;left:49.9%;top:21.13%;width:.5%;height:10.8%;background:#d8dce6}
+.good-night h2 {position:absolute;top:35.3%;left:0;width:100%;margin:0;text-align:center;font:400 13.23cqw/1.2 'Times New Roman',serif;color:#cbd9ff;outline:none}
+.good-night p {position:absolute;top:80.1%;left:0;width:100%;margin:0;text-align:center;color:#a9aabd;font-size:3.817cqw;line-height:1.5}
+.good-night p span {display:block;margin-top:2.7cqw}
+.water-waves {position:absolute;width:115%;left:-7.5%;top:36%;height:29%;opacity:0;overflow:visible}
+.water-waves path {fill:none;stroke:#9db5ff66;stroke-width:1.5}
+.water-waves .wave-shade {fill:url(#wave-shade-fill);stroke:none}
+.scene[data-descent="night"] .water-waves {opacity:.8}
+.scene[data-water-drop] .orb-group {z-index:1;transition:none}
+.scene[data-water-drop] .orb-release {pointer-events:none}
+.scene[data-water-drop] .descent-message {opacity:0}
+.scene[data-water-drop] .water-scene {z-index:2;transition:none}
+.scene[data-water-drop] .night-background,.scene[data-water-drop] .good-night {transition:none}
+.scene[data-water-drop] .descent-copy,.scene[data-water-drop] .good-night {z-index:3}
+.water-caption {position:absolute;left:5%;width:90%;text-align:center;font-size:3.817cqw;line-height:1.5;opacity:0;pointer-events:none}
+.png-water {position:absolute;left:0;width:100%;aspect-ratio:3/1;pointer-events:none;opacity:0;transform:translateY(-50%)}
+.png-water img {position:absolute;inset:0;width:100%;height:auto;display:block;mask-image:linear-gradient(transparent 8%,#000 32%,#000 42%,rgb(0 0 0 / var(--lower-water-alpha,.65)) 54%,#0003 69%,#0001 83%,transparent 98%)}
+.png-water-back {z-index:0;clip-path:inset(0 0 48% 0)}
+.png-water-front {z-index:2;clip-path:inset(48% 0 0 0)}
+.contact-ripples {position:absolute;width:140%;height:22%;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.water-light-spill {position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 105% 38% at 50% var(--surface-light-y,48%),#a6b2f8b8,#859bed70 43%,#748ce020 72%,transparent),linear-gradient(180deg,transparent calc(var(--surface-light-y,48%) - 10%),#91a5ed55 var(--surface-light-y,48%),#657fc133 calc(var(--surface-light-y,48%) + 15%),#28447712 calc(var(--surface-light-y,48%) + 35%),transparent 100%)}
+@media(prefers-reduced-motion:reduce){.scene[data-descent] .orb-group,.scene[data-descent] .frame-five {transition-duration:.15s}}
+
+/* A quiet release cue, confined to the existing landing guide. */
+.landing-ring::before {
+  content: ''; position: absolute; inset: 20% 10%; border-radius: 50%;
+  box-shadow: 0 0 1.5cqw #ffffff55, inset 0 0 1cqw #d6d8ff66;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(.23,1,.32,1);
+}
+.scene[data-descent="ready"][data-placement-ready] .landing-ring::before {opacity: 1}
+@media (prefers-reduced-motion: reduce) {
+  .landing-ring::before {transition-duration: 100ms}
+}
+
+.scene[data-descent="ready"] .landing-ring::before {opacity:var(--proximity,0)}
+.scene[data-descent="ready"][data-placement-ready] .landing-ring::before {opacity:1}
+.scene[data-descent="night"] .water-waves {animation:night-water-drift 18s ease-in-out infinite}
+@keyframes night-water-drift {0%,100%{transform:translate(0,0)}50%{transform:translate(1.2%,.5%)}}
+@media(prefers-reduced-motion:reduce){.scene[data-descent="night"] .water-waves {animation:none}}
