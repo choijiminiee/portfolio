@@ -21,10 +21,10 @@
     :root:not(.phone-view) .status-bar,
     :root:not(.phone-view) .home-indicator,
     :root:not(.phone-view) .descent-copy { visibility: hidden; }
+    .phone-view .scene { height: auto; aspect-ratio: 393 / 852; }
     .phone-view .scene[data-descent="ready"] .orb-group { left: 22.9%; top: 39.9%; width: 58.5%; }
     .phone-view .orb-release { cursor: pointer; }
     .phone-view .scene[data-descent="ready"] { background: linear-gradient(155deg, #f6f6fd, #e5ecfc 45%, #e8dcef); }
-    .phone-view .replay-orb { position: absolute; bottom: 7%; left: 50%; translate: -50%; z-index: 5; border: 1px solid #727b9d; border-radius: 2em; background: #18233e; color: #fff; padding: .55em 1em; font: inherit; font-size: 4.5cqw; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -82,12 +82,20 @@
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const autoplay = phoneView && new URLSearchParams(location.search).get('autoplay') === '1';
     let playing = false;
-    let hasPlayed = false;
+    let inView = false;
+    let startTimer;
+
+    function schedulePlayback(delay = 900) {
+      clearTimeout(startTimer);
+      if (autoplay && inView && !document.hidden && !reduceMotion.matches && !playing) {
+        startTimer = setTimeout(playOrb, delay);
+      }
+    }
 
     async function playOrb() {
       if (playing) return;
       playing = true;
-      hasPlayed = true;
+      clearTimeout(startTimer);
       const scene = readyScene.cloneNode(true);
       app.replaceChildren(scene);
       try {
@@ -95,40 +103,21 @@
           reduceMotion.matches);
       } finally {
         playing = false;
-        if (phoneView) {
-          const replay = document.createElement('button');
-          replay.type = 'button';
-          replay.className = 'replay-orb';
-          replay.lang = 'ko';
-          replay.textContent = '다시 보기';
-          scene.append(replay);
-        }
+        schedulePlayback(1500);
       }
     }
 
     if (autoplay) {
-      let startTimer;
-      const observer = new IntersectionObserver(([entry]) => {
-        clearTimeout(startTimer);
-        if (hasPlayed) {
-          observer.disconnect();
-          return;
-        }
-        if (entry.intersectionRatio >= .55 && !reduceMotion.matches) {
-          startTimer = setTimeout(() => {
-            observer.disconnect();
-            if (!hasPlayed && !reduceMotion.matches) playOrb();
-          }, 900);
-        }
-      }, {threshold: .55});
-      observer.observe(app);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= .55;
+        schedulePlayback();
+      }, {threshold: .55}).observe(app);
+      document.addEventListener('visibilitychange', () => schedulePlayback());
+      reduceMotion.addEventListener('change', () => schedulePlayback());
     }
 
     app.addEventListener('click', event => {
       if (phoneView && event.target.closest('.orb-release')) playOrb();
-      if (event.target.closest('.replay-orb')) {
-        playOrb();
-      }
     });
     window.addEventListener('message', event => {
       if (event.source === window.parent && event.data === 'sleepoff:play-orb') playOrb();
