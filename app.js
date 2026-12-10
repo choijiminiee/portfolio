@@ -857,7 +857,7 @@ for (const preview of document.querySelectorAll('.trace-preview')) {
   video.addEventListener('ended', () => {
     video.style.opacity = '0';
     wordmark.style.opacity = '0';
-    if (inView && !reduced.matches && !document.hidden) replay = setTimeout(playPreview,3000);
+    if (inView && !reduced.matches && !document.hidden) replay = setTimeout(playPreview,800);
   });
   video.addEventListener('error', resetPreview);
   reduced.addEventListener('change', playPreview);
