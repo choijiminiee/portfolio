@@ -380,7 +380,7 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .sleep-opening .trace-stage>.links{transform:translateY(14px)}
 .sleep-opening .trace-notes + .trace-notes{margin-top:clamp(22px,3svh,36px)}
 .sleep-opening .trace-stage{grid-template-areas:"copy cards" "links cards"}
-.sleep-case-preview{width:min(100%, clamp(160px, 37svh, 265px));justify-self:center}
+.sleep-case-preview{width:min(100%, clamp(125px, 28svh, 200px));justify-self:center}
 .sleep-phone-caption{display:flex;justify-content:center;margin-top:16px}
 @media(min-width:741px){.sleep-case-preview{translate:clamp(20px,3vw,52px) 0}}
 .sleep-phone{min-width:0;padding:clamp(5px, .65vw, 9px);border:1px solid #8b9dc875;border-radius:18% / 8.5%;background:#101527}
