@@ -93,10 +93,11 @@ function sleepOpening(item) {
         ${item.sections.map(([title, body]) => `<section class="trace-notes"><h2>${title}</h2><p>${body}</p></section>`).join('')}
       </div>
       ${projectLinks(item)}
-      <figure class="trace-figure sleep-case-preview" aria-label="Sleep Off orb interaction">
-        <iframe class="sleep-orb-demo" src="./sleep-off-preview/orb-demo/index.html" title="Sleep Off orb and water animation"></iframe>
+      <figure class="trace-figure sleep-case-preview">
+        <div class="sleep-phone">
+          <img src="./sleep-off-preview/revised/outputs/sleep-off-night-preview/app-screen-whats-on-your-mind.png" width="726" height="1562" alt="Sleep Off app screen for writing down a thought">
+        </div>
       </figure>
-      <div class="demo-controls sleep-case-controls"><button class="pill" type="button" data-sink-orb>Sink the Orb ↓</button></div>
     </div>
   </article>`;
 }
@@ -657,16 +658,6 @@ function artwork(ctx, w, h, kind, t, input, offset) {
     }
     ctx.restore();
   }
-}
-
-const sinkButton = document.querySelector('[data-sink-orb]');
-if (sinkButton) {
-  const demo = document.querySelector('.sleep-orb-demo');
-  sinkButton.disabled = true;
-  demo.addEventListener('load', () => { sinkButton.disabled = false; });
-  sinkButton.addEventListener('click', () => {
-    demo.contentWindow.postMessage('sleepoff:play-orb', new URL(demo.src).origin);
-  });
 }
 
 for (const canvas of document.querySelectorAll('canvas[data-art]')) {

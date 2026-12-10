@@ -379,9 +379,11 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 
 .sleep-opening .trace-stage>.links{transform:translateY(14px)}
 .sleep-opening .trace-notes + .trace-notes{margin-top:clamp(22px,3svh,36px)}
-.sleep-orb-demo{display:block;width:100%;aspect-ratio:1.42;border:0;border-radius:clamp(12px,1.5vw,24px)}
-.sleep-case-controls{grid-area:hint;justify-content:center;margin:0}
-@media(max-width:740px){.sleep-opening .trace-stage{grid-template-areas:"copy" "cards" "hint" "links"}}
+.sleep-opening .trace-stage{grid-template-areas:"copy cards" "links cards"}
+.sleep-case-preview{display:grid;justify-items:center;padding:16px 12px 24px}
+.sleep-phone{width:min(100%, clamp(170px, 40svh, 300px));padding:clamp(5px, .65vw, 9px);border:1px solid #8b9dc875;border-radius:18% / 8.5%;background:#101527}
+.sleep-phone img{display:block;width:100%;height:auto;border-radius:16% / 7.5%}
+@media(max-width:740px){.sleep-opening .trace-stage{grid-template-areas:"copy" "cards" "links"}}
 
 .sleep-opening #sleep-off-title{font-family:Arial,sans-serif;font-size:clamp(48px,6.7vw,108px);font-weight:500;letter-spacing:-.045em;line-height:1}
 .sleep-opening .trace-notes h2{font-weight:600;margin-bottom:8px}
