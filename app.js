@@ -529,7 +529,8 @@ if (openingTrack) {
   detail.classList.add('opening-detail-ticks');
   bindEditorialMask(stage,panel,'opening-step-mask',()=>{
     const {top,height} = openingTrack.getBoundingClientRect();
-    return -top/Math.max(1,height-stage.offsetHeight);
+    const introHold = Math.min(420, stage.offsetHeight * .45);
+    return -top / Math.max(1, height - stage.offsetHeight - introHold);
   },progress=>{
     const fullyRevealed = progress === 1;
     panel.classList.toggle('opening-copy-shown',fullyRevealed);
