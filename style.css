@@ -348,6 +348,7 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .sleep-night-title::before{content:"";position:absolute;z-index:-1;inset:-65% -20%;border-radius:50%;background:radial-gradient(ellipse,#d2bded24,#a1b5ef0e 38%,transparent 68%);opacity:0}
 .sleep-night-line{margin-top:4cqw;color:#aeb8d3;font-size:clamp(12px,2cqw,26px)}
 .sleep-night-rest{margin-top:1.8cqw;color:#8f9ab7;font-size:clamp(10px,1.6cqw,21px)}
+.sleep-night-line,.sleep-night-rest{font-family:"Snell Roundhand","Apple Chancery","Segoe Script",cursive}
 .card:focus-visible .sleep-night-scene{opacity:1}
 .card:focus-visible .sleep-night-title{color:#fff7ee}
 @media(hover:hover) and (pointer:fine){
