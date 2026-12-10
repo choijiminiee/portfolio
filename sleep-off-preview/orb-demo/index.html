@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="water.css">
   <link rel="stylesheet" href="contact.css">
   <script>
-    if (new URLSearchParams(location.search).get('view') === 'phone') {
-      document.documentElement.classList.add('phone-view');
+    const view = new URLSearchParams(location.search).get('view');
+    if (view === 'phone' || view === 'panel') {
+      document.documentElement.classList.add(view + '-view');
     }
   </script>
   <style>
@@ -24,7 +25,10 @@
     :root.phone-view { background: #101527; overflow: hidden; }
     .phone-view .scene { height: 100svh; aspect-ratio: 393 / 852; }
     .phone-view .scene[data-descent="ready"] .orb-group { left: 22.9%; top: 39.9%; width: 58.5%; }
-    .phone-view .orb-release { cursor: pointer; }
+    .phone-view .orb-release, .panel-view .orb-release { cursor: pointer; }
+    .panel-view .scene[data-descent="ready"]:not([data-water-drop]) .orb-release {
+      visibility: visible; left: 33.83%; top: 26%; width: 35%; height: 48%;
+    }
     .phone-view .scene[data-descent="ready"] { background: linear-gradient(155deg, #f6f6fd, #e5ecfc 45%, #e8dcef); }
   </style>
 </head>
@@ -70,7 +74,13 @@
     import {runContactSequence} from './contact-sequence.js';
     const app = document.querySelector('.sleep-app');
     const phoneView = document.documentElement.classList.contains('phone-view');
+    const panelView = document.documentElement.classList.contains('panel-view');
     const initialScene = app.firstElementChild;
+    if (panelView) {
+      const copy = initialScene.querySelector('.descent-copy');
+      copy.inert = false;
+      copy.removeAttribute('aria-hidden');
+    }
     if (phoneView) {
       initialScene.querySelector('.brand-two').textContent = 'Sleep Off';
       const copy = initialScene.querySelector('.descent-copy');
@@ -81,7 +91,7 @@
     }
     const readyScene = initialScene.cloneNode(true);
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const autoplay = phoneView && new URLSearchParams(location.search).get('autoplay') === '1';
+    const autoplay = (phoneView || panelView) && new URLSearchParams(location.search).get('autoplay') === '1';
     let playing = false;
     let inView = false;
     let startTimer;
@@ -118,7 +128,7 @@
     }
 
     app.addEventListener('click', event => {
-      if (phoneView && event.target.closest('.orb-release')) playOrb();
+      if ((phoneView || panelView) && event.target.closest('.orb-release')) playOrb();
     });
     window.addEventListener('message', event => {
       if (event.source === window.parent && event.data === 'sleepoff:play-orb') playOrb();
