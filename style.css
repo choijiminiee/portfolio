@@ -196,9 +196,9 @@ header nav{grid-column:2}header>.contact{grid-column:3}
 .opening-copy-word{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
   .opening-stage .opening-intro:not(.opening-copy-shown) .opening-intro-copy{visibility:hidden}
-  .opening-copy-shown .opening-copy-word>span{animation:opening-copy-tick 100ms steps(1,end) both;animation-delay:calc(var(--letter-index)*7ms)}
+  .opening-copy-shown .opening-copy-word>span{display:inline-block;animation:opening-copy-tick 130ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--letter-index)*7ms)}
 }
-@keyframes opening-copy-tick{from{opacity:0}to{opacity:1}}
+@keyframes opening-copy-tick{from{clip-path:inset(0 100% 0 -.1em)}to{clip-path:inset(-.25em -.1em)}}
 @media(max-height:470px){.opening-intro-copy .opening-detail{margin-top:clamp(18px,5vh,32px);top:8px}}
 
 .daily-slider { position:relative; min-width:0; }

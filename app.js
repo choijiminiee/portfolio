@@ -526,7 +526,7 @@ if (openingTrack) {
       letters.append(group);
     }
     line.replaceChildren(readable, letters);
-    letterIndex += 14;
+    letterIndex += 7;
   }
   bindEditorialMask(stage,panel,'opening-step-mask',()=>{
     const {top,height} = openingTrack.getBoundingClientRect();
