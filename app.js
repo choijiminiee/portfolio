@@ -152,7 +152,7 @@ if (project) {
           <div class="editorial-stage opening-title" data-editorial>
             <h1 class="editorial-type" id="explore-title" aria-label="Exploratory" lang="en"><span class="editorial-word">EXPLOR</span><span class="editorial-word">ATORY<b>.</b></span></h1>
           </div>
-          <div class="opening-intro"><div class="opening-intro-copy"><p class="opening-statement" lang="en">I’m Jimin Choi, a visual designer creating small rituals for checking in with yourself.</p><p class="opening-detail" lang="en">In Trace Me, that means a daily emotion card. In Sleep Off, it’s a quiet moment to let go before bed.</p></div></div>
+          <div class="opening-intro"><div class="opening-intro-copy"><p class="opening-statement" lang="en">I’m Jimin Choi, a visual designer who turns moods into flower cards and bedtime thoughts into orbs that sink in water.</p><p class="opening-detail" lang="en">In Trace Me, that means a daily emotion card. In Sleep Off, it’s a quiet moment to let go before bed.</p></div></div>
         </div>
       </div>
     </div>
